@@ -1,0 +1,1571 @@
+{
+  "session": "SCALE-CHECK",
+  "year": 3,
+  "term": 1,
+  "section": "A",
+  "activities": [
+    {
+      "id": "theory-A-0",
+      "courseId": "course-1",
+      "courseCode": "CSE301",
+      "courseTitle": "Course 1",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-2",
+          "teacherName": "Teacher 2",
+          "teacherUid": "T2",
+          "courseOfferingId": "offering-A-1",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-1",
+      "courseId": "course-1",
+      "courseCode": "CSE301",
+      "courseTitle": "Course 1",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-2",
+          "teacherName": "Teacher 2",
+          "teacherUid": "T2",
+          "courseOfferingId": "offering-A-1",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-2",
+      "courseId": "course-2",
+      "courseCode": "CSE302",
+      "courseTitle": "Course 2",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-3",
+          "teacherName": "Teacher 3",
+          "teacherUid": "T3",
+          "courseOfferingId": "offering-A-2",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-3",
+      "courseId": "course-2",
+      "courseCode": "CSE302",
+      "courseTitle": "Course 2",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-3",
+          "teacherName": "Teacher 3",
+          "teacherUid": "T3",
+          "courseOfferingId": "offering-A-2",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-4",
+      "courseId": "course-3",
+      "courseCode": "CSE303",
+      "courseTitle": "Course 3",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-4",
+          "teacherName": "Teacher 4",
+          "teacherUid": "T4",
+          "courseOfferingId": "offering-A-3",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R4"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-5",
+      "courseId": "course-3",
+      "courseCode": "CSE303",
+      "courseTitle": "Course 3",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-4",
+          "teacherName": "Teacher 4",
+          "teacherUid": "T4",
+          "courseOfferingId": "offering-A-3",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R4"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-6",
+      "courseId": "course-4",
+      "courseCode": "CSE304",
+      "courseTitle": "Course 4",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-5",
+          "teacherName": "Teacher 5",
+          "teacherUid": "T5",
+          "courseOfferingId": "offering-A-4",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-7",
+      "courseId": "course-4",
+      "courseCode": "CSE304",
+      "courseTitle": "Course 4",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-5",
+          "teacherName": "Teacher 5",
+          "teacherUid": "T5",
+          "courseOfferingId": "offering-A-4",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-8",
+      "courseId": "course-5",
+      "courseCode": "CSE305",
+      "courseTitle": "Course 5",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-6",
+          "teacherName": "Teacher 6",
+          "teacherUid": "T6",
+          "courseOfferingId": "offering-A-5",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-9",
+      "courseId": "course-5",
+      "courseCode": "CSE305",
+      "courseTitle": "Course 5",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-6",
+          "teacherName": "Teacher 6",
+          "teacherUid": "T6",
+          "courseOfferingId": "offering-A-5",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-10",
+      "courseId": "course-6",
+      "courseCode": "CSE306",
+      "courseTitle": "Course 6",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-7",
+          "teacherName": "Teacher 7",
+          "teacherUid": "T7",
+          "courseOfferingId": "offering-A-6",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-11",
+      "courseId": "course-6",
+      "courseCode": "CSE306",
+      "courseTitle": "Course 6",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-7",
+          "teacherName": "Teacher 7",
+          "teacherUid": "T7",
+          "courseOfferingId": "offering-A-6",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-12",
+      "courseId": "course-7",
+      "courseCode": "CSE307",
+      "courseTitle": "Course 7",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-8",
+          "teacherName": "Teacher 8",
+          "teacherUid": "T8",
+          "courseOfferingId": "offering-A-7",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R4"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-13",
+      "courseId": "course-7",
+      "courseCode": "CSE307",
+      "courseTitle": "Course 7",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-8",
+          "teacherName": "Teacher 8",
+          "teacherUid": "T8",
+          "courseOfferingId": "offering-A-7",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R4"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-14",
+      "courseId": "course-8",
+      "courseCode": "CSE308",
+      "courseTitle": "Course 8",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-9",
+          "teacherName": "Teacher 9",
+          "teacherUid": "T9",
+          "courseOfferingId": "offering-A-8",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-15",
+      "courseId": "course-8",
+      "courseCode": "CSE308",
+      "courseTitle": "Course 8",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-9",
+          "teacherName": "Teacher 9",
+          "teacherUid": "T9",
+          "courseOfferingId": "offering-A-8",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-16",
+      "courseId": "course-9",
+      "courseCode": "CSE309",
+      "courseTitle": "Course 9",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-10",
+          "teacherName": "Teacher 10",
+          "teacherUid": "T10",
+          "courseOfferingId": "offering-A-9",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-17",
+      "courseId": "course-9",
+      "courseCode": "CSE309",
+      "courseTitle": "Course 9",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-10",
+          "teacherName": "Teacher 10",
+          "teacherUid": "T10",
+          "courseOfferingId": "offering-A-9",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-18",
+      "courseId": "course-10",
+      "courseCode": "CSE310",
+      "courseTitle": "Course 10",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-11",
+          "teacherName": "Teacher 11",
+          "teacherUid": "T11",
+          "courseOfferingId": "offering-A-10",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-A-19",
+      "courseId": "course-10",
+      "courseCode": "CSE310",
+      "courseTitle": "Course 10",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-11",
+          "teacherName": "Teacher 11",
+          "teacherUid": "T11",
+          "courseOfferingId": "offering-A-10",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "theory-B-0",
+      "courseId": "course-1",
+      "courseCode": "CSE301",
+      "courseTitle": "Course 1",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-6",
+          "teacherName": "Teacher 6",
+          "teacherUid": "T6",
+          "courseOfferingId": "offering-B-1",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-1",
+      "courseId": "course-1",
+      "courseCode": "CSE301",
+      "courseTitle": "Course 1",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-6",
+          "teacherName": "Teacher 6",
+          "teacherUid": "T6",
+          "courseOfferingId": "offering-B-1",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-2",
+      "courseId": "course-2",
+      "courseCode": "CSE302",
+      "courseTitle": "Course 2",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-7",
+          "teacherName": "Teacher 7",
+          "teacherUid": "T7",
+          "courseOfferingId": "offering-B-2",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-3",
+      "courseId": "course-2",
+      "courseCode": "CSE302",
+      "courseTitle": "Course 2",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-7",
+          "teacherName": "Teacher 7",
+          "teacherUid": "T7",
+          "courseOfferingId": "offering-B-2",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-4",
+      "courseId": "course-3",
+      "courseCode": "CSE303",
+      "courseTitle": "Course 3",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-8",
+          "teacherName": "Teacher 8",
+          "teacherUid": "T8",
+          "courseOfferingId": "offering-B-3",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R4"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-5",
+      "courseId": "course-3",
+      "courseCode": "CSE303",
+      "courseTitle": "Course 3",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-8",
+          "teacherName": "Teacher 8",
+          "teacherUid": "T8",
+          "courseOfferingId": "offering-B-3",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R4"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-6",
+      "courseId": "course-4",
+      "courseCode": "CSE304",
+      "courseTitle": "Course 4",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-9",
+          "teacherName": "Teacher 9",
+          "teacherUid": "T9",
+          "courseOfferingId": "offering-B-4",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-7",
+      "courseId": "course-4",
+      "courseCode": "CSE304",
+      "courseTitle": "Course 4",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-9",
+          "teacherName": "Teacher 9",
+          "teacherUid": "T9",
+          "courseOfferingId": "offering-B-4",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-8",
+      "courseId": "course-5",
+      "courseCode": "CSE305",
+      "courseTitle": "Course 5",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-10",
+          "teacherName": "Teacher 10",
+          "teacherUid": "T10",
+          "courseOfferingId": "offering-B-5",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-9",
+      "courseId": "course-5",
+      "courseCode": "CSE305",
+      "courseTitle": "Course 5",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-10",
+          "teacherName": "Teacher 10",
+          "teacherUid": "T10",
+          "courseOfferingId": "offering-B-5",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-10",
+      "courseId": "course-6",
+      "courseCode": "CSE306",
+      "courseTitle": "Course 6",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-11",
+          "teacherName": "Teacher 11",
+          "teacherUid": "T11",
+          "courseOfferingId": "offering-B-6",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-11",
+      "courseId": "course-6",
+      "courseCode": "CSE306",
+      "courseTitle": "Course 6",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-11",
+          "teacherName": "Teacher 11",
+          "teacherUid": "T11",
+          "courseOfferingId": "offering-B-6",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-12",
+      "courseId": "course-7",
+      "courseCode": "CSE307",
+      "courseTitle": "Course 7",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-12",
+          "teacherName": "Teacher 12",
+          "teacherUid": "T12",
+          "courseOfferingId": "offering-B-7",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R4"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-13",
+      "courseId": "course-7",
+      "courseCode": "CSE307",
+      "courseTitle": "Course 7",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-12",
+          "teacherName": "Teacher 12",
+          "teacherUid": "T12",
+          "courseOfferingId": "offering-B-7",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R4"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-14",
+      "courseId": "course-8",
+      "courseCode": "CSE308",
+      "courseTitle": "Course 8",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-1",
+          "teacherName": "Teacher 1",
+          "teacherUid": "T1",
+          "courseOfferingId": "offering-B-8",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-15",
+      "courseId": "course-8",
+      "courseCode": "CSE308",
+      "courseTitle": "Course 8",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-1",
+          "teacherName": "Teacher 1",
+          "teacherUid": "T1",
+          "courseOfferingId": "offering-B-8",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-16",
+      "courseId": "course-9",
+      "courseCode": "CSE309",
+      "courseTitle": "Course 9",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-2",
+          "teacherName": "Teacher 2",
+          "teacherUid": "T2",
+          "courseOfferingId": "offering-B-9",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-17",
+      "courseId": "course-9",
+      "courseCode": "CSE309",
+      "courseTitle": "Course 9",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-2",
+          "teacherName": "Teacher 2",
+          "teacherUid": "T2",
+          "courseOfferingId": "offering-B-9",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R2"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-18",
+      "courseId": "course-10",
+      "courseCode": "CSE310",
+      "courseTitle": "Course 10",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-3",
+          "teacherName": "Teacher 3",
+          "teacherUid": "T3",
+          "courseOfferingId": "offering-B-10",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "theory-B-19",
+      "courseId": "course-10",
+      "courseCode": "CSE310",
+      "courseTitle": "Course 10",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 40,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-3",
+          "teacherName": "Teacher 3",
+          "teacherUid": "T3",
+          "courseOfferingId": "offering-B-10",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R3"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "lab-A-0",
+      "courseId": "lab-course-1",
+      "courseCode": "CSE351",
+      "courseTitle": "Laboratory 1",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-1",
+          "teacherName": "Teacher 1",
+          "teacherUid": "T1",
+          "courseOfferingId": "lab-offering-A-0",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L1"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "lab-A-1",
+      "courseId": "lab-course-2",
+      "courseCode": "CSE352",
+      "courseTitle": "Laboratory 2",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-3",
+          "teacherName": "Teacher 3",
+          "teacherUid": "T3",
+          "courseOfferingId": "lab-offering-A-1",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L2"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "lab-A-2",
+      "courseId": "lab-course-3",
+      "courseCode": "CSE353",
+      "courseTitle": "Laboratory 3",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-5",
+          "teacherName": "Teacher 5",
+          "teacherUid": "T5",
+          "courseOfferingId": "lab-offering-A-2",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L3"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "lab-A-3",
+      "courseId": "lab-course-4",
+      "courseCode": "CSE354",
+      "courseTitle": "Laboratory 4",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-7",
+          "teacherName": "Teacher 7",
+          "teacherUid": "T7",
+          "courseOfferingId": "lab-offering-A-3",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L1"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "lab-A-4",
+      "courseId": "lab-course-5",
+      "courseCode": "CSE355",
+      "courseTitle": "Laboratory 5",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-9",
+          "teacherName": "Teacher 9",
+          "teacherUid": "T9",
+          "courseOfferingId": "lab-offering-A-4",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L2"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "lab-A-5",
+      "courseId": "lab-course-6",
+      "courseCode": "CSE356",
+      "courseTitle": "Laboratory 6",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-11",
+          "teacherName": "Teacher 11",
+          "teacherUid": "T11",
+          "courseOfferingId": "lab-offering-A-5",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L3"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "lab-A-6",
+      "courseId": "lab-course-7",
+      "courseCode": "CSE357",
+      "courseTitle": "Laboratory 7",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-99",
+          "teacherName": "Teacher 99",
+          "teacherUid": "T99",
+          "courseOfferingId": "lab-offering-A-6",
+          "section": "A"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L1"
+      ],
+      "section": "A"
+    },
+    {
+      "id": "lab-B-0",
+      "courseId": "lab-course-1",
+      "courseCode": "CSE351",
+      "courseTitle": "Laboratory 1",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-2",
+          "teacherName": "Teacher 2",
+          "teacherUid": "T2",
+          "courseOfferingId": "lab-offering-B-0",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L1"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "lab-B-1",
+      "courseId": "lab-course-2",
+      "courseCode": "CSE352",
+      "courseTitle": "Laboratory 2",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-4",
+          "teacherName": "Teacher 4",
+          "teacherUid": "T4",
+          "courseOfferingId": "lab-offering-B-1",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L2"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "lab-B-2",
+      "courseId": "lab-course-3",
+      "courseCode": "CSE353",
+      "courseTitle": "Laboratory 3",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-6",
+          "teacherName": "Teacher 6",
+          "teacherUid": "T6",
+          "courseOfferingId": "lab-offering-B-2",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L3"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "lab-B-3",
+      "courseId": "lab-course-4",
+      "courseCode": "CSE354",
+      "courseTitle": "Laboratory 4",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-8",
+          "teacherName": "Teacher 8",
+          "teacherUid": "T8",
+          "courseOfferingId": "lab-offering-B-3",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L1"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "lab-B-4",
+      "courseId": "lab-course-5",
+      "courseCode": "CSE355",
+      "courseTitle": "Laboratory 5",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-10",
+          "teacherName": "Teacher 10",
+          "teacherUid": "T10",
+          "courseOfferingId": "lab-offering-B-4",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L2"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "lab-B-5",
+      "courseId": "lab-course-6",
+      "courseCode": "CSE356",
+      "courseTitle": "Laboratory 6",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-12",
+          "teacherName": "Teacher 12",
+          "teacherUid": "T12",
+          "courseOfferingId": "lab-offering-B-5",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L3"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "lab-B-6",
+      "courseId": "lab-course-7",
+      "courseCode": "CSE357",
+      "courseTitle": "Laboratory 7",
+      "courseType": "Lab",
+      "duration": 3,
+      "expectedStudents": 20,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-2",
+          "teacherName": "Teacher 2",
+          "teacherUid": "T2",
+          "courseOfferingId": "lab-offering-B-6",
+          "section": "B"
+        }
+      ],
+      "groupName": null,
+      "isCombined": false,
+      "preferredRoomType": "lab",
+      "preferredRoomNumbers": [
+        "L1"
+      ],
+      "section": "B"
+    },
+    {
+      "id": "combined-0",
+      "courseId": "combined-course-0",
+      "courseCode": "CSE390",
+      "courseTitle": "Combined Seminar 1",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 80,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-11",
+          "teacherName": "Teacher 11",
+          "teacherUid": "T11",
+          "courseOfferingId": "combined-offering-0",
+          "section": null
+        }
+      ],
+      "groupName": null,
+      "isCombined": true,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": null
+    },
+    {
+      "id": "combined-1",
+      "courseId": "combined-course-1",
+      "courseCode": "CSE391",
+      "courseTitle": "Combined Seminar 2",
+      "courseType": "Theory",
+      "duration": 1,
+      "expectedStudents": 80,
+      "teachers": [
+        {
+          "teacherUserId": "teacher-12",
+          "teacherName": "Teacher 12",
+          "teacherUid": "T12",
+          "courseOfferingId": "combined-offering-1",
+          "section": null
+        }
+      ],
+      "groupName": null,
+      "isCombined": true,
+      "preferredRoomType": null,
+      "preferredRoomNumbers": [
+        "R1"
+      ],
+      "section": null
+    }
+  ],
+  "rooms": [
+    {
+      "room_number": "R1",
+      "building_name": "Academic",
+      "capacity": 90,
+      "room_type": "classroom",
+      "is_active": true
+    },
+    {
+      "room_number": "R2",
+      "building_name": "Academic",
+      "capacity": 50,
+      "room_type": "classroom",
+      "is_active": true
+    },
+    {
+      "room_number": "R3",
+      "building_name": "Academic",
+      "capacity": 50,
+      "room_type": "classroom",
+      "is_active": true
+    },
+    {
+      "room_number": "R4",
+      "building_name": "Academic",
+      "capacity": 50,
+      "room_type": "classroom",
+      "is_active": true
+    },
+    {
+      "room_number": "L1",
+      "building_name": "Laboratory",
+      "capacity": 25,
+      "room_type": "lab",
+      "is_active": true
+    },
+    {
+      "room_number": "L2",
+      "building_name": "Laboratory",
+      "capacity": 25,
+      "room_type": "lab",
+      "is_active": true
+    },
+    {
+      "room_number": "L3",
+      "building_name": "Laboratory",
+      "capacity": 25,
+      "room_type": "lab",
+      "is_active": true
+    }
+  ],
+  "lockedSlots": [
+    {
+      "id": "locked-1",
+      "courseCode": "OTHER401",
+      "teacherUserId": "teacher-3",
+      "teacherName": "Teacher 3",
+      "roomNumber": "R2",
+      "dayOfWeek": 0,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "term": "4-1",
+      "session": "SCALE-CHECK",
+      "section": "A"
+    },
+    {
+      "id": "locked-2",
+      "courseCode": "OTHER402",
+      "teacherUserId": "teacher-8",
+      "teacherName": "Teacher 8",
+      "roomNumber": "L2",
+      "dayOfWeek": 2,
+      "startPeriod": 4,
+      "endPeriod": 6,
+      "term": "4-1",
+      "session": "SCALE-CHECK",
+      "section": "B"
+    }
+  ],
+  "teacherAvailabilities": [
+    {
+      "teacherUserId": "teacher-1",
+      "dayOfWeek": 0,
+      "startPeriod": 1,
+      "endPeriod": 3,
+      "availabilityType": "unavailable",
+      "priority": 1
+    },
+    {
+      "teacherUserId": "teacher-4",
+      "dayOfWeek": 1,
+      "startPeriod": 4,
+      "endPeriod": 6,
+      "availabilityType": "unavailable",
+      "priority": 1
+    },
+    {
+      "teacherUserId": "teacher-7",
+      "dayOfWeek": 2,
+      "startPeriod": 7,
+      "endPeriod": 9,
+      "availabilityType": "unavailable",
+      "priority": 1
+    },
+    {
+      "teacherUserId": "teacher-10",
+      "dayOfWeek": 3,
+      "startPeriod": 1,
+      "endPeriod": 3,
+      "availabilityType": "unavailable",
+      "priority": 1
+    },
+    {
+      "teacherUserId": "teacher-99",
+      "dayOfWeek": 0,
+      "startPeriod": 4,
+      "endPeriod": 9,
+      "availabilityType": "unavailable",
+      "priority": 1
+    },
+    {
+      "teacherUserId": "teacher-99",
+      "dayOfWeek": 1,
+      "startPeriod": 1,
+      "endPeriod": 9,
+      "availabilityType": "unavailable",
+      "priority": 1
+    },
+    {
+      "teacherUserId": "teacher-99",
+      "dayOfWeek": 2,
+      "startPeriod": 1,
+      "endPeriod": 9,
+      "availabilityType": "unavailable",
+      "priority": 1
+    },
+    {
+      "teacherUserId": "teacher-99",
+      "dayOfWeek": 3,
+      "startPeriod": 1,
+      "endPeriod": 9,
+      "availabilityType": "unavailable",
+      "priority": 1
+    },
+    {
+      "teacherUserId": "teacher-99",
+      "dayOfWeek": 4,
+      "startPeriod": 1,
+      "endPeriod": 9,
+      "availabilityType": "unavailable",
+      "priority": 1
+    }
+  ],
+  "constraints": {},
+  "options": {
+    "includeExistingSelectedSlots": false,
+    "respectTeacherAvailability": true,
+    "respectRoomCapacity": true,
+    "allowSaturday": false,
+    "seed": 20260911,
+    "maxNodes": 1000000,
+    "deterministic": true
+  }
+}

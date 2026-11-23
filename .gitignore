@@ -65,11 +65,6 @@ eng.traineddata
 !docs/REVIEW_FIXES.md
 !docs/REVISION_VERIFICATION.md
 
-# Local database migrations (distributed separately)
-/supabase/migrations/*.sql
-/database/cms_security_boundary.sql
-/database/cms_baseline.sql
-
 # Local submission and verification artifacts
 /codeocean/
 /docs/evidence/

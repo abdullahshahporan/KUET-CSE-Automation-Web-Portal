@@ -1,0 +1,29 @@
+{
+  "fixture": {
+    "weeklyActivities": 56,
+    "courseComponents": 19,
+    "sections": 2,
+    "teachers": 13,
+    "rooms": 7,
+    "lockedSlots": 2,
+    "unavailableIntervals": 9,
+    "seed": 20260911,
+    "nodeBudget": 1000000
+  },
+  "optimized": {
+    "found": true,
+    "nodes": 57,
+    "backtracks": 0,
+    "prunedValues": 5795,
+    "hardConflicts": 0,
+    "score": 0,
+    "totalPenalty": 992
+  },
+  "chronologicalBaseline": {
+    "found": false,
+    "nodes": 1000000,
+    "backtracks": 999999,
+    "hardConflicts": null
+  },
+  "note": "Elapsed time is omitted. Node and backtrack counts are the reproducible comparison measures."
+}

@@ -10,9 +10,11 @@
     "typecheck": "tsc --noEmit",
     "test": "node --require ./tests/register.cjs --test tests/*.test.cjs",
     "check:migrations": "node scripts/check-migrations.cjs",
+    "update:migration-manifest": "node scripts/update-migration-manifest.cjs",
     "test:database": "npm run check:migrations && node --require ./tests/register.cjs --test tests/database.test.cjs",
     "verify:release": "npm run check:migrations && npm run verify && npm run test:postgres",
     "reproduce:paper": "node scripts/reproduce.cjs",
+    "reproduce:benchmark": "node validation/benchmark.cjs",
     "verify": "npm run lint && npm run typecheck && npm test && npm run build",
     "test:postgres": "npm run check:migrations && node --require ./tests/register.cjs --test tests/routine-postgres.integration.cjs"
   },

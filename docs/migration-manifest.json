@@ -1,10 +1,10 @@
 {
   "release": "0.2.0",
-  "description": "Reconstructed October release; not the unavailable September evaluated SQL set. SHA-256 over UTF-8 SQL normalized from CRLF to LF.",
+  "description": "Complete public SQL release; SHA-256 over UTF-8 SQL normalized from CRLF to LF.",
   "files": [
     {
       "path": "supabase/migrations/20260101000000_baseline.sql",
-      "sha256": "b942c89128624f015838c64a164841c63be88469e554e847dd80bb90949a8c7a"
+      "sha256": "172c58360e56b3102187044c5a000eaefb821dc424fc59779a019d57632ea5c4"
     },
     {
       "path": "supabase/migrations/20260627000000_smart_routine_generator.sql",
@@ -16,47 +16,47 @@
     },
     {
       "path": "supabase/migrations/20260905000000_authenticated_boundary.sql",
-      "sha256": "48122e9729c04c7460faf4f6054811e88bf8c2fcaa8d0c42671274b1bb96a083"
+      "sha256": "87aa192d83351e539f5c1efe5b72c0a108ff05605685436c97326fae435e3956"
     },
     {
       "path": "supabase/migrations/20260905001000_atomic_geo_attendance.sql",
-      "sha256": "826e020175d9140554451f40cc406760cc62a6fe727696cb3ef459458af5326b"
+      "sha256": "776de9c8d1131aea68d6a9c5bf92446e55bf7a52126754dfcd9817b619315fc7"
     },
     {
       "path": "supabase/migrations/20260905002000_booking_and_client_policies.sql",
-      "sha256": "23890b5d420dd28b448bbc904825cf107fbafe9edc11f1f1032f71014471f114"
+      "sha256": "621a917f4c596c65899914ce3a9adc6bf41a85a0661d64cb2345bc1a8a75f33a"
     },
     {
       "path": "supabase/migrations/20260905003000_inbox_and_legacy_marks.sql",
-      "sha256": "b7f4c73098f2fc8b8f22b21d5a0e2a1b91f6bf59bb3e4b393001642f63b73152"
+      "sha256": "7dcd2d1de6bd3b1d33503139cbb3c6e2898776b1efba63fc5e1efac9c3267b74"
     },
     {
       "path": "supabase/migrations/20260905004000_student_requests.sql",
-      "sha256": "e6c97a0b36ffe354d4416dce5149b2d2e57a0aa4ab90aa83ff03ba1c6d2e5d31"
+      "sha256": "20c14db175574d0a1bdb183e3e11b43e6b377adc7883fe30a2a9610154d6d9d8"
     },
     {
       "path": "supabase/migrations/20260905005000_manual_attendance.sql",
-      "sha256": "76d1a47f7db60257acddd7cec52324f412ec8005b63fa6e024544a31174b808d"
+      "sha256": "1385c39cdccc1bc16625df6bb3854050e0af0bfe034d59e75d36cfed30b87dde"
     },
     {
       "path": "supabase/migrations/20260905006000_solver_run_evidence.sql",
-      "sha256": "fbd30bdb83c71c22a64d859c739f6b1c3e82f1d70ae984b613600dfcfb71048c"
+      "sha256": "a43665275d9bfa0b47cd9a2ce82a147f586ed32bbc878d50635ca65c69e97b96"
     },
     {
       "path": "supabase/migrations/20261012162115_atomic_routine_operations.sql",
-      "sha256": "68809869959ec6d4775143422a6ca7c4ec1c4800ec62379a26d7961e7176501d"
+      "sha256": "28fd15d3bfc129f17125d3928b2570d7ae11443987207df605384c5fb5d30315"
     },
     {
       "path": "supabase/migrations/20261013063223_routine_enum_role_compatibility.sql",
-      "sha256": "f41bae436c63cac43ab7d99f891f7127cbfcc5b12e2cf0aead2602b1e9a4d8f9"
+      "sha256": "b3a1b1ca5503765a8c1ff43885eb3afb03bb04293ee31cd02b0fb28cfcbb4650"
     },
     {
       "path": "database/cms_baseline.sql",
-      "sha256": "fabd964e8faafc5d805d06bc06ab8ea1bcdeb9a330a088575e59fd135fb25ab7"
+      "sha256": "18172ec2f8ac24c2cec5fc60473353f61dd314193ea6e44dde04bbdb0aa45618"
     },
     {
       "path": "database/cms_security_boundary.sql",
-      "sha256": "3bf62fc50f7680a8049e81dfb94f9ddc15792d6f3c09e9f8744d2af4eeda420c"
+      "sha256": "3bc631e2c79ba32a2e3842c082526f76a7c9b69596cbbb18d51b10b518eddaab"
     }
   ]
 }

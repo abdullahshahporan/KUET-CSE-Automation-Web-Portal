@@ -1,4 +1,4 @@
-# Follow-up verification: 5 September 2026
+# Public release verification: 23 November 2026
 
 This records local work against `DeptFlow_Revision_Verification_Review.md`.
 The review checked public documentation and explicitly did not audit all routes.
@@ -16,13 +16,22 @@ Its “resolved” labels are not an independent security certification.
 - Updated the remaining README repository links, draft-lock wording, and private
   notification update description. Cookie settings are no longer called a full
   CSRF defense.
-- Listed the ten authoritative academic migrations in SETUP.md. The separate CMS
-  boundary follows the existing CMS schema in the CMS project. Historical SQL
-  snapshots are not an alternative installation path for this revision.
+- Versioned all twelve authoritative academic migrations and the separate CMS
+  baseline and security boundary. Historical SQL snapshots are not an
+  alternative installation path for this revision.
 - Added `migration-manifest.json` with filenames and LF-normalized SHA-256 hashes.
   `npm run check:migrations` rejects missing, additional, or modified academic SQL
-  and requires the separate CMS boundary. `npm run verify:release` runs this check
-  before lint, type checks, tests, and production compilation.
+  and requires both CMS files. `npm run verify:release` runs this check before
+  lint, type checks, tests, production compilation, and the real PostgreSQL test.
+- Added stable `activity_id` values to generated draft slots. Draft edits now
+  validate unique in-draft IDs, move every linked row together, retain the
+  original Saturday option, and commit rows and metrics through one RPC.
+- Added a service-only publication RPC that locks the actor, draft, teachers,
+  rooms, offerings, and existing slots; rejects stale revisions; rechecks current
+  conflicts; and replaces slots, records the immutable version, selects the
+  draft, and queues notification outbox rows in one transaction.
+- Published the complete 56-activity synthetic benchmark under `validation/`,
+  including input, baseline, runner, output, environment metadata, and usage notes.
 
 ## Route inspection and tested scope
 
@@ -49,23 +58,25 @@ hosted grants, or production deployment behavior.
 
 ## Executed verification
 
-`npm run verify:release` passed locally: the full SQL manifest matched, lint and
-TypeScript passed, all 24 tests passed with zero skips, and the production build
-completed. The database test installs the migration sequence in a new isolated
-PGlite instance. This is not a clean hosted Supabase reset or a public-clone test.
-An isolated copy of the preflight also rejected a missing SQL set, accepted the
-complete set, and rejected a deliberately modified SQL file. No production or
-source migration was modified for those checks.
-Earlier TV and Flutter test/build evidence is unchanged; those clients were not
-modified in this follow-up.
+The public SQL manifest matched 12 academic migrations and two CMS files.
+`npm run verify` passed locally: lint and TypeScript passed, all 42 tests passed
+with zero skips, and the Next.js production build completed. The database cases
+install the entire migration sequence in isolated PGlite instances. The TV
+package also passed 10 tests, type checking, and its renderer/Electron build.
+`npm run reproduce:benchmark` reproduced 57 optimized nodes, 5,795 pruned
+values, zero hard conflicts, and exhaustion of the 1,000,000-node chronological
+baseline budget. The local PostgreSQL service was reachable but its credentials
+were not available to this workspace, so the multi-connection test is configured
+in GitHub Actions with an isolated PostgreSQL 16 service and is not represented
+as a local pass here.
 
 ## Release requirements
 
-The Git-ignored SQL set is distributed separately. Include the matching schema,
-migrations, configuration templates, tests, and fixture in any installation
-archive. Verify the manifest and run `npm run verify:release` against that exact
-archive before release. A source-only GitHub download currently omits required
-SQL and cannot provide complete database verification.
+The source tree now contains the matching schema, migrations, configuration
+templates, tests, and fixtures needed for verification. Before a tagged release,
+run `npm run verify:release` against the exact archive and record the successful
+GitHub Actions run. Hosted Supabase deployment and existing-data migration still
+require a reviewed staging rehearsal and backup.
 
 Run the TV and mobile checks in their own packages and record the final source
 revisions and artifact checksums. Verify the hosted configuration and workflows

@@ -3,11 +3,25 @@ on: [push, pull_request, workflow_dispatch]
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
       NEXT_PUBLIC_CMS_SUPABASE_URL: https://placeholder.supabase.co
       NEXT_PUBLIC_CMS_SUPABASE_ANON_KEY: placeholder-anon-key
+      TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,12 +29,15 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run verify
+      - run: npm run verify:release
       - run: npm run reproduce:paper
+      - run: npm run reproduce:benchmark
       - uses: actions/upload-artifact@v4
         with:
           name: routine-reproduction
-          path: examples/routine/*.json
+          path: |
+            examples/routine/*.json
+            validation/*.json
   tv:
     runs-on: ubuntu-latest
     defaults:

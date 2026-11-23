@@ -1,3 +1,5 @@
 codeocean/run text eol=lf
 *.sql text eol=lf
 docs/evidence/*.log text eol=lf
+docs/migration-manifest.json text eol=lf
+validation/*.json text eol=lf

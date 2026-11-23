@@ -326,10 +326,11 @@ Here is a quick walkthrough of the web portal showing the main interface, animat
 ## 🚀 Getting Started
 
 See [setup and verification requirements](docs/SETUP.md) before installation.
-The reviewed SQL upgrade package is managed separately from GitHub source.
-A public clone skips SQL-dependent integration cases and cannot pass
-`npm run verify:release` until the manifest-matched package is supplied through
-`DEPTFLOW_SQL_DIR`. Source CI success alone is not database release verification.
+The complete academic migration history and separate CMS baseline/security
+boundary are versioned with the source. A public clone can therefore run the
+PGlite database cases without private files. `npm run verify:release` additionally
+requires an isolated local PostgreSQL server through `TEST_DATABASE_URL` for the
+real multi-connection publication test.
 
 ### Prerequisites
 
@@ -669,7 +670,7 @@ All API routes live under `/src/app/api/`. Each folder maps to a Next.js Route H
 |---|---|
 | **Password hashing** | bcryptjs (server-side) |
 | **Service role isolation** | `SUPABASE_SERVICE_ROLE_KEY` used only in server routes |
-| **Row-Level Security** | The database test targets `profiles`, `students`, `notifications`, `device_push_tokens`, `geo_attendance_logs`, and `password_recovery_tokens`, including selected grants and ownership checks. It skips when the separately supplied SQL is absent. See [verification coverage and release requirements](docs/REVISION_VERIFICATION.md); full hosted policy and Storage coverage is not certified. |
+| **Row-Level Security** | The database test targets `profiles`, `students`, `notifications`, `device_push_tokens`, `geo_attendance_logs`, and `password_recovery_tokens`, including selected grants and ownership checks. The complete migration set is public and the tests run without skips. See [verification coverage and release requirements](docs/REVISION_VERIFICATION.md); full hosted policy and Storage coverage is not certified. |
 | **Input validation** | Schema-level constraints + API-layer checks |
 | **XSS protection** | React's built-in escaping; no enforced Content Security Policy is claimed |
 | **Session cookies** | Application-set `HttpOnly`, `SameSite=Lax`, and production `Secure`; this is not a complete CSRF audit |
@@ -685,19 +686,22 @@ npm ci
 npm run lint
 npm run typecheck
 npm test
-npm run test:database   # Requires the complete separately supplied SQL set
+npm run test:database
 npm run reproduce:paper
+npm run reproduce:benchmark
 npm run build
 
-# Combined release check: fails if required SQL is missing or has changed
+# Requires an isolated local PostgreSQL URL with CREATE DATABASE permission
+export TEST_DATABASE_URL=postgresql://user:password@127.0.0.1:5432/postgres
 npm run verify:release
 ```
 
-`npm test` reports a skipped database test if the local SQL set is absent.
-Use `npm run verify:release` for release evidence; a skipped database test is
-not sufficient. [SETUP.md](docs/SETUP.md) identifies the authoritative migration
-sequence. The TV player has its own `npm ci`, `npm test`, `npm run typecheck`,
-and `npm run build` commands in `tv-player-app/`.
+`npm test` runs all 42 Node/PGlite tests with zero expected skips.
+`npm run verify:release` first checks every SQL checksum, then runs lint,
+TypeScript, all tests, the production build, and the real PostgreSQL concurrency
+suite. [SETUP.md](docs/SETUP.md) identifies the authoritative migration sequence.
+The TV player has its own `npm ci`, `npm test`, `npm run typecheck`, and
+`npm run build` commands in `tv-player-app/`.
 
 ---
 

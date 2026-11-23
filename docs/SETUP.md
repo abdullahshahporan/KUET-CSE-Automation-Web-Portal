@@ -1,6 +1,9 @@
 # Dept Flow development and deployment
 
-The GitHub source excludes the separately managed SQL upgrade package, Code Ocean files and generated verification logs. Obtain the reviewed database package before installation or full release verification. A source checkout runs code checks and explicitly skips SQL-dependent integration cases when that package is absent; a passing source CI run does not certify database behavior. Previously tracked upstream SQL files are historical references, not a complete installation package.
+The GitHub source includes the complete, ordered academic migration history and
+the separate CMS baseline and security boundary. A clean checkout can therefore
+run the SQL-dependent PGlite tests directly. Generated verification logs and
+Code Ocean service metadata remain release artifacts rather than source files.
 
 Use Node 24.19.0 (see `.nvmrc`), npm 10 or newer, and the committed lockfiles. The declared runtime range is Node 22–24. The web and TV packages have separate dependency installations.
 
@@ -15,7 +18,16 @@ npm run typecheck
 npm run build
 ```
 
-Database integration tests use PGlite and a separate local PostgreSQL server with synthetic data. Set `DEPTFLOW_SQL_DIR` to the reviewed package root containing `supabase/migrations/` and `database/`. The twelve academic migrations and two CMS files must match `docs/migration-manifest.json`. Then set `TEST_DATABASE_URL` to an isolated PostgreSQL server on localhost and run `npm run verify:release`. The PostgreSQL account needs CREATE DATABASE permission; tests create and remove only a randomly named `deptflow_test_...` database. Direct database/release commands fail if the package is missing or modified; they do not silently skip required verification.
+Database integration tests use PGlite and a separate local PostgreSQL server
+with synthetic data. By default the verifier reads `supabase/migrations/` and
+`database/` from this checkout. `DEPTFLOW_SQL_DIR` may instead point to an
+unpacked release archive for checksum verification. The twelve academic
+migrations and two CMS files must match `docs/migration-manifest.json`. Set
+`TEST_DATABASE_URL` to an isolated PostgreSQL server on localhost and run
+`npm run verify:release`. The PostgreSQL account needs CREATE DATABASE
+permission; tests create and remove only a randomly named `deptflow_test_...`
+database. Direct database/release commands fail if the SQL set is missing or
+modified; they do not silently skip required verification.
 
 The web fonts are bundled, including their license, so compilation does not download Google Fonts. Copy `.env.example` to `.env.local` for a running development service and supply your own project configuration. A random `AUTH_SESSION_SECRET` is required even in development; generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` and store it privately.
 
@@ -36,8 +48,9 @@ LF-normalized SHA-256 checksums are recorded in `docs/migration-manifest.json`.
 The command also requires the separate CMS security boundary. It rejects a
 missing, additional, or modified academic migration. `npm run test:database`
 performs this check before running the isolated database tests, and
-`npm run verify:release` performs it before the full web verification. The general
-`npm test` command retains its explicit skip for clones without the local SQL set.
+`npm run verify:release` performs it before the full web verification. Because
+the SQL set is versioned, `npm test` runs the PGlite database cases in a clean
+checkout rather than skipping them.
 
 The ordered academic sequence is:
 
@@ -91,4 +104,4 @@ FCM service-account credentials and `NOTIFICATION_DISPATCH_KEY` belong only on t
 
 `npm run reproduce:paper` runs the synthetic fixture twice and verifies byte-identical normalized output. An independent validator checks the activities, periods, teacher/room/cohort collisions, room suitability and occupied slots. `examples/routine/output.json` stores the input, drafts, component penalties and deterministic counters; `environment.json` stores machine-dependent timing, memory and output SHA-256. These small correctness fixtures are not evidence of production scalability or institutional impact.
 
-Before publishing a release, run both repository CI workflows, review the staging migration and multi-role workflows, and record exact commits and lockfiles for web, TV and mobile. Package the fixture, results, setup instructions and tests together with the source and complete SQL set. Tags, archive publication and DOI registration are separate release actions and have not been performed here. The revised manuscript is maintained in the workspace `softwarex` folder. See [REVISION_VERIFICATION.md](REVISION_VERIFICATION.md) for the remaining publication steps.
+Before publishing a release, run both repository CI workflows, review the staging migration and multi-role workflows, and record exact commits and lockfiles for web, TV and mobile. Package the fixture, results, setup instructions and tests together with the source and complete SQL set. Repository tags and release-archive publication remain separate release actions. The revised manuscript is maintained in the workspace `softwarex` folder. See [REVISION_VERIFICATION.md](REVISION_VERIFICATION.md) for the remaining publication steps.
