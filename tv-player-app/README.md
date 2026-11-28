@@ -10,6 +10,8 @@ TV device.
   the active TV device registry.
 - `GET /api/tv-display/snapshot` is the canonical read contract. It returns
   target-filtered content, device settings, and 14 days of resolved schedules.
+- `GET /api/tv-display/devices` supplies active device names and public display
+  settings from the portal's server-side CMS connection.
 - Schedules include permanent routine slots and approved CR, teacher, and
   administrator bookings.
 - The player subscribes to Supabase Realtime for low-latency invalidation and
@@ -56,7 +58,7 @@ route-split so kiosk windows do not load control-panel code.
 
 ## Display mapping behavior
 
-- Active TV names come from `cms_tv_devices`.
+- Active TV names come from the portal's sanitized device endpoint.
 - Auto-detection uses external monitors only; the primary control display is
   never selected automatically.
 - Explicit assignments must be unique.
@@ -101,13 +103,12 @@ small cached/offline status ribbon.
 
 ## Database setup
 
-Run `database/tv_display_production_hardening.sql` in the relevant CMS and
-academic projects. The migration adds `show_room_schedule`, display-query
-indexes, schedule indexes, and idempotent Realtime publication membership.
-
-RLS is not toggled automatically because existing deployments use different
-CMS authentication claims. Establish project-specific public read and
-authenticated-admin write policies before enabling RLS.
+Follow the authoritative [portal setup guide](../docs/SETUP.md#database-installation):
+apply the ordered academic migrations in `supabase/migrations/`, and the CMS
+baseline followed by `database/cms_security_boundary.sql` in a separate CMS
+project. The private `cms_tv_devices` table must remain inaccessible to the
+player's anonymous key. Configure `VITE_TV_APP_URL` for this build and the
+portal's server-side `CMS_SUPABASE_SECRET_KEY` for device discovery.
 
 ## Troubleshooting
 

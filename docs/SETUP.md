@@ -21,7 +21,7 @@ npm run build
 Database integration tests use PGlite and a separate local PostgreSQL server
 with synthetic data. By default the verifier reads `supabase/migrations/` and
 `database/` from this checkout. `DEPTFLOW_SQL_DIR` may instead point to an
-unpacked release archive for checksum verification. The twelve academic
+unpacked release archive for checksum verification. The thirteen academic
 migrations and two CMS files must match `docs/migration-manifest.json`. Set
 `TEST_DATABASE_URL` to an isolated PostgreSQL server on localhost and run
 `npm run verify:release`. The PostgreSQL account needs CREATE DATABASE
@@ -66,6 +66,7 @@ The ordered academic sequence is:
 10. `20260905006000_solver_run_evidence.sql`
 11. `20261012162115_atomic_routine_operations.sql`
 12. `20261013063223_routine_enum_role_compatibility.sql`
+13. `20261129000000_results_contact_and_notification_integrity.sql`
 
 For a fresh CMS project, apply the reviewed package's `database/cms_baseline.sql`,
 then `database/cms_security_boundary.sql`. The sequence above is for the academic project.
@@ -74,7 +75,7 @@ this consolidated baseline. Do not mix the two installation paths.
 
 The `20260101000000_baseline.sql` snapshot includes the academic and TV schema. It defers foreign keys until all referenced tables exist and uses text for the snapshot's formerly unspecified enum types. Older root-level SQL files and `database_schema.sql` are historical references, not additional installation steps. Do not replay the baseline or old permissive-policy scripts over an existing deployment.
 
-For an **existing deployment**, back it up and restore a staging copy first. Compare that copy with the baseline, apply any missing pre-September schema changes, and reconcile the Supabase migration history before applying the September migrations. Check for duplicate attendance keys and resolve their provenance before adding the new unique indexes. Existing unscoped `exam_marks` rows need an administrator to identify their `offering_id`; they remain hidden until that mapping is supplied. This repository deliberately does not guess those associations or delete duplicates. A separate CMS database also needs `database/cms_security_boundary.sql` after its own CMS schema.
+For an **existing deployment**, back it up and restore a staging copy first. Compare that copy with the baseline, apply any missing pre-September schema changes, and reconcile the Supabase migration history before applying the later migrations. Check for duplicate attendance keys and resolve their provenance before adding the new unique indexes. Existing unscoped `exam_marks` rows need an administrator to identify their `offering_id`; they remain hidden until that mapping is supplied. The November result migration also keeps previously stored marks unpublished until an authorized teacher or administrator publishes them. This repository deliberately does not guess legacy offering associations or delete duplicates. A separate CMS database also needs `database/cms_security_boundary.sql` after its own CMS schema.
 
 Deploy the web API, policies and mobile client together. Old clients that read credentials or perform anonymous writes are intentionally incompatible with these policies. Create the first administrator through a trusted database administration session using a privately generated bcrypt password hash; never ship a shared bootstrap password. Enrolment records, room coordinates and teacher assignments must exist before attendance is opened.
 
@@ -87,6 +88,12 @@ Mobile REST requests go through `/api/data/<allowlisted-table>`. The backend con
 Custom administrator module restrictions are loaded on each request. Restricted administrators cannot obtain broader CMS access by calling the generic data gateway. Password hashes, recovery tokens and administrative session versions have no client grants. Unknown tables and owner-executed views remain denied until reviewed. The public website reads only deliberately public content; CMS mutations use an authenticated administrative API.
 
 The built-in authentication throttles apply per process. Configure shared rate limits at the ingress for a replicated deployment, trusted proxy handling, TLS, backup restoration and monitoring. Review existing Storage buckets/policies separately: SQL table RLS does not govern stored objects. This revision does not provision storage buckets or publish assets.
+
+## Results, contact, and TV devices
+
+Teachers save offering-scoped component marks as drafts through `/api/teacher-portal/marks` or `/api/results`. The `/api/results` publication action makes saved marks visible to the enrolled student and queues result notifications. A later edit hides that offering's marks until they are published again. The public contact form persists submissions in `contact_messages`; administrators review the latest messages in Website CMS. Accounts are provisioned by administrators; the public sign-up URL provides instructions rather than creating an account.
+
+The TV player discovers active device names and `show_room_schedule` through the portal's `/api/tv-display/devices` endpoint. The portal reads the private CMS device table with its server-side CMS key. Set `VITE_TV_APP_URL` in the TV build to the deployed portal URL and keep `CMS_SUPABASE_SECRET_KEY` on the portal server. Apply the CMS baseline and security boundary in the order above; do not grant anonymous access to `cms_tv_devices`.
 
 ## Scheduling, attendance and notifications
 

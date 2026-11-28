@@ -85,7 +85,7 @@ Here is a quick walkthrough of the web portal showing the main interface, animat
 - Email and password sign-in with **bcrypt** password hashing  
 - Role-based dashboards: **Admin**, **Teacher**, **Student**  
 - Protected routes with server-side session validation  
-- Secure sign-up with email uniqueness checks  
+- Administrator-provisioned accounts; public account request instructions
 
 ---
 
@@ -151,8 +151,8 @@ Here is a quick walkthrough of the web portal showing the main interface, animat
 
 - Maintain examination records used by mobile schedules, countdowns, and reminders
 - Support CR-authorized creation, updating, and removal of cohort examination entries
-- Provide schema and API foundations for multi-component scores
-- Result entry and publishing interfaces are still being completed and should not be treated as a finished workflow
+- Enter and save offering-scoped component marks as drafts
+- Publish saved marks to enrolled students and send result notifications
 
 </details>
 
@@ -251,7 +251,7 @@ Here is a quick walkthrough of the web portal showing the main interface, animat
 
 - Browse the complete 4-year curriculum  
 - Browse optional-course allocation and academic information
-- Display result data when a deployment supplies published records; the bundled result screen currently demonstrates the intended presentation
+- Display the signed-in student's published, offering-scoped marks
 
 </details>
 
@@ -383,14 +383,12 @@ NOTIFICATION_DISPATCH_KEY=required_private_shared_secret_if_push_is_enabled
 
 Use the ordered files in `supabase/migrations/` for a new empty database. See [database installation and existing-deployment migration](docs/SETUP.md#database-installation) before applying anything to an existing project. Root-level SQL snapshots and old permissive-policy scripts are historical references. Never rerun them after the security boundary migrations.
 
-**The source checkout is not a database installer.** Obtain the separate reviewed
-package matching the twelve academic migrations and two CMS files in
-[the manifest](docs/migration-manifest.json), set `DEPTFLOW_SQL_DIR` to its root,
-and run `npm run check:migrations`. This newly tested reconstructed package is
-not represented as recovery of the original evaluated SQL bytes. The matching
-backend requires activity IDs, `get_routine_revision`, and the service-only
-`commit_routine_draft` transaction before editing or publishing drafts. Existing
-deployments need a reviewed upgrade; historical schema snapshots are not substitutes.
+The checkout includes the thirteen ordered academic migrations and two CMS
+files pinned in [the manifest](docs/migration-manifest.json). Run
+`npm run check:migrations` before applying them. `DEPTFLOW_SQL_DIR` can point to
+an unpacked release archive for checksum verification. Existing deployments
+need a reviewed staging upgrade; historical root SQL snapshots are not
+substitutes for the ordered migrations.
 
 ### 5 — Deploy the Push Edge Function
 
@@ -658,7 +656,7 @@ All API routes live under `/src/app/api/`. Each folder maps to a Next.js Route H
 - 🌓 **Dark Mode** — Integrated theme toggle persisted via context  
 - ⚡ **Smooth Animations** — Framer Motion page transitions + GSAP scroll effects  
 - 🔄 **Updates** — TV Display uses configured Realtime subscriptions and polling; the private mobile inbox uses authenticated requests and FCM
-- 📄 **PDF Export** — Class routine and result sheets exportable as PDF  
+- 📄 **Exports** — Class routines export as PDF; result components export as CSV
 - 📊 **CSV Import** — Bulk student addition via CSV upload (PapaParse)  
 - 🔍 **OCR Support** — Scanned document text extraction (Tesseract via API)  
 
