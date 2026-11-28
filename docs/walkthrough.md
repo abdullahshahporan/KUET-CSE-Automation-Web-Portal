@@ -11,7 +11,7 @@ The sections below document the original defects and their reproduction before r
 3. As a student, open Published results in the mobile app. The screen fetches only the signed-in student's published marks, with an empty state if none exist. The prior static result files are no longer used by the screen.
 4. Submit the public contact form and check Website CMS → Contact inbox as an administrator. The form reports success only after a database write. The sign-up URL gives account request instructions matching administrator provisioning.
 5. Configure the portal's server-side CMS key and the TV player's `VITE_TV_APP_URL`. The player reads active device settings from `/api/tv-display/devices`; the private CMS table is not exposed to its anonymous key. The snapshot endpoint also reads device settings server-side.
-6. Restart the mobile app with an expired or revoked session. Startup validates the server session before opening an authenticated screen. A transport failure routes to sign-in and does not claim authentication.
+6. Restart the mobile app with an expired or revoked session. Startup validates the server session before opening an authenticated screen. A transport failure displays a retry or sign-in choice and does not claim authentication.
 
 Database tests cover publication visibility and rollback, notification idempotency, and atomic routine persistence. Local builds and tests do not replace a staged hosted migration, real-device push/TV checks, or the external PostgreSQL release suite.
 
