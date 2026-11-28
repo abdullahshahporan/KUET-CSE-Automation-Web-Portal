@@ -11,6 +11,7 @@ import {
   type TvSnapshotV2,
 } from '../../../../../shared/tv-display/domain';
 import { cmsSupabase } from '@/services/cmsService';
+import { getCmsAdmin } from '@/lib/cmsAdmin';
 import { resolveTvScheduleRange } from '@/services/tvScheduleResolver';
 
 export const runtime = 'nodejs';
@@ -138,7 +139,7 @@ export async function GET(request: NextRequest) {
       if (target === 'all') {
         snapshot.device = null;
       } else {
-        const { data, error } = await cmsSupabase
+        const { data, error } = await getCmsAdmin()
           .from('cms_tv_devices')
           .select('name,label,location,show_room_schedule')
           .eq('name', target)

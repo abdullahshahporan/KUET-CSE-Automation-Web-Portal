@@ -19,19 +19,29 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   useEffect(() => { fetchLandingPageData().then(setData); }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
-    // Simulate send — can be hooked to an API or mailto
-    setTimeout(() => {
+    setSendError('');
+    setSent(false);
+    try {
+      const response = await fetch('/api/contact-messages', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form),
+      });
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.error || 'Could not send your message.');
+      }
       setSending(false);
       setSent(true);
       setForm({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setSent(false), 4000);
-    }, 1200);
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : 'Could not send your message.');
+    } finally { setSending(false); }
   };
 
   if (!data) return <PublicLayout><div className="min-h-screen" /></PublicLayout>;
@@ -207,9 +217,10 @@ export default function ContactPage() {
               {sent && (
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                   className="px-4 py-3 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm font-medium">
-                  ✓ Message sent successfully! We&apos;ll get back to you soon.
+                  ✓ Message received by the department inbox.
                 </motion.div>
               )}
+              {sendError && <p role="alert" className="text-sm text-red-700">{sendError}</p>}
             </form>
           </motion.div>
         </div>

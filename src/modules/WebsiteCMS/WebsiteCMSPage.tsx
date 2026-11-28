@@ -10,6 +10,7 @@ import {
     Users, X, Zap
 } from 'lucide-react';
 import React, { useCallback, useEffect, useState } from 'react';
+import ContactInbox from './ContactInbox';
 
 /* ═══════════════════════════════════════════════
    CMS Table configurations — maps each CMS table
@@ -398,6 +399,8 @@ export default function WebsiteCMSPage() {
           </div>
         </div>
       </div>
+
+      <ContactInbox />
 
       {/* ── Tab navigation ── */}
       <div className="bg-white dark:bg-[#161a1d] rounded-2xl shadow-sm border border-gray-200 dark:border-[#161a1d] p-2">

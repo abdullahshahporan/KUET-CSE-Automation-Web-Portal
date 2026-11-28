@@ -113,7 +113,13 @@ export function buildStudentAudience(context: {
   };
 }
 
+export interface NotificationCreation { id: string; created: boolean }
+
 export async function createNotification(input: CreateNotificationInput): Promise<string | null> {
+  return (await createNotificationDetailed(input))?.id ?? null;
+}
+
+export async function createNotificationDetailed(input: CreateNotificationInput): Promise<NotificationCreation | null> {
   try {
     const targetType = input.target_type ?? input.targetType;
     const targetValue = cleanText(input.target_value ?? input.targetValue);
@@ -131,28 +137,7 @@ export async function createNotification(input: CreateNotificationInput): Promis
       return null;
     }
 
-    if (dedupeKey) {
-      const { data: existing, error: lookupError } = await notificationClient
-        .from('notifications')
-        .select('id')
-        .eq('type', input.type)
-        .contains('metadata', { event_key: dedupeKey })
-        .limit(1)
-        .maybeSingle();
-
-      if (lookupError) {
-        console.error('[NotificationHelper] Failed to check duplicate notification:', lookupError.message);
-        return null;
-      }
-
-      if (existing) {
-        return existing.id;
-      }
-    }
-
-    const { data: inserted, error } = await notificationClient
-      .from('notifications')
-      .insert({
+    const payload = {
         type: input.type,
         title: input.title,
         body: input.body,
@@ -163,20 +148,25 @@ export async function createNotification(input: CreateNotificationInput): Promis
         created_by_role: createdByRole,
         metadata,
         expires_at: input.expires_at ?? input.expiresAt ?? null,
-      })
-      .select('id')
-      .maybeSingle();
+      };
+    const { data: inserted, error } = dedupeKey
+      ? await notificationClient.rpc('create_notification_once', {
+          p_payload: payload, p_event_key: `${input.type}:${dedupeKey}`,
+        })
+      : await notificationClient.from('notifications').insert(payload).select('id').maybeSingle();
 
     if (error) {
       console.error('[NotificationHelper] Failed to create notification:', error.message);
       return null;
     }
 
-    if (inserted?.id) {
+    const id = inserted?.id as string | undefined;
+    const created = dedupeKey ? inserted?.created === true : Boolean(id);
+    if (id && created) {
       // Explicitly enqueue to outbox (safety net in case DB trigger is not installed)
       await notificationClient
         .from('notification_push_outbox')
-        .upsert({ notification_id: inserted.id, status: 'pending' }, { onConflict: 'notification_id', ignoreDuplicates: true });
+        .upsert({ notification_id: id, status: 'pending' }, { onConflict: 'notification_id', ignoreDuplicates: true });
 
       // Trigger immediate push dispatch
       try {
@@ -187,7 +177,7 @@ export async function createNotification(input: CreateNotificationInput): Promis
       }
     }
 
-    return inserted?.id ?? null;
+    return id ? { id, created } : null;
   } catch (err) {
     console.error('[NotificationHelper] Unexpected error:', err);
     return null;
@@ -555,7 +545,7 @@ export function notifyExamReminder(opts: {
   term: string;
   section?: string | null;
   minutesRemaining: number;
-}): Promise<string | null> {
+}): Promise<NotificationCreation | null> {
   const audience = resolveExamAudience({
     term: opts.term,
     section: opts.section,
@@ -571,7 +561,7 @@ export function notifyExamReminder(opts: {
         ? 60
         : 120;
 
-  return createNotification({
+  return createNotificationDetailed({
     type: 'exam_reminder',
     title: `Exam reminder — ${opts.courseCode}`,
     body: `${opts.examType || opts.examName || 'Exam'} for ${opts.courseTitle || opts.courseCode} starts in about ${minutes} minutes on ${opts.examDate} at ${opts.examTime}${roomText ? ` in room ${roomText}` : ''}.`,

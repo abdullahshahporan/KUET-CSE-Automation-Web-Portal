@@ -156,6 +156,8 @@ export default function FileUploadModal({
 
       if (transformErrors.length > 0) {
         setParseErrors(transformErrors);
+        setImporting(false);
+        return;
       }
 
       if (items.length === 0) {

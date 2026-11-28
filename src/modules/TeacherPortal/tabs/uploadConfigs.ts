@@ -115,7 +115,9 @@ export const examMarksUploadConfig: UploadEntityConfig = {
       aliases: ['exam_type', 'exam type', 'type', 'exam', 'assessment'],
       transform: (v) => {
         const lower = v.toLowerCase().trim();
-        if (lower.includes('ct') || lower.includes('class test')) return 'CT';
+        const ct = lower.match(/^(?:ct|class test)[ -]?(\d+)$/);
+        if (ct) return `CT-${ct[1]}`;
+        if (lower === 'ct' || lower === 'class test') return 'CT';
         if (lower.includes('quiz')) return 'Quiz';
         if (lower.includes('mid')) return 'Mid-Term';
         if (lower.includes('final')) return 'Final';
@@ -132,8 +134,8 @@ export const examMarksUploadConfig: UploadEntityConfig = {
       required: true,
       aliases: ['marks', 'obtained', 'obtained_marks', 'score', 'obtained marks'],
       validate: (v, row) => {
-        const n = parseFloat(v);
-        if (isNaN(n) || n < 0) return `Row ${row}: Marks must be a non-negative number`;
+        const n = Number(v);
+        if (!/^(?:\d+)(?:\.\d+)?$/.test(v.trim()) || !Number.isFinite(n) || n < 0) return `Row ${row}: Marks must be a non-negative number`;
         return null;
       },
     },
@@ -143,8 +145,8 @@ export const examMarksUploadConfig: UploadEntityConfig = {
       required: true,
       aliases: ['total_marks', 'total marks', 'total', 'max_marks', 'max marks', 'out_of', 'out of'],
       validate: (v, row) => {
-        const n = parseFloat(v);
-        if (isNaN(n) || n <= 0) return `Row ${row}: Total marks must be positive`;
+        const n = Number(v);
+        if (!/^(?:\d+)(?:\.\d+)?$/.test(v.trim()) || !Number.isFinite(n) || n <= 0) return `Row ${row}: Total marks must be positive`;
         return null;
       },
     },
@@ -156,9 +158,9 @@ export const examMarksUploadConfig: UploadEntityConfig = {
     const items: Record<string, unknown>[] = [];
     const errors: string[] = [];
     for (const r of records) {
-      const marks = parseFloat(r.marks);
-      const totalMarks = parseFloat(r.total_marks);
-      if (isNaN(marks) || isNaN(totalMarks)) {
+      const marks = Number(r.marks);
+      const totalMarks = Number(r.total_marks);
+      if (!Number.isFinite(marks) || !Number.isFinite(totalMarks) || marks < 0 || totalMarks <= 0) {
         errors.push(`Skipping roll ${r.student_roll || '?'}: invalid marks`);
         continue;
       }

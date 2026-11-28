@@ -51,6 +51,10 @@
       "sha256": "b3a1b1ca5503765a8c1ff43885eb3afb03bb04293ee31cd02b0fb28cfcbb4650"
     },
     {
+      "path": "supabase/migrations/20261129000000_results_contact_and_notification_integrity.sql",
+      "sha256": "0fa4575173e8f2df5718bf80a280536860392cb44d6ac5ae8ce7c217881a0ac3"
+    },
+    {
       "path": "database/cms_baseline.sql",
       "sha256": "18172ec2f8ac24c2cec5fc60473353f61dd314193ea6e44dde04bbdb0aa45618"
     },

@@ -85,18 +85,12 @@ export type TvAnnouncementPriority = 'low' | 'medium' | 'high';
 export type TvTarget = string; // dynamic: 'all' | 'TV1' | 'TV2' | 'TV3' | ...
 
 export interface CmsTvDevice {
-  id: string;
   name: string;
   label: string | null;
   location: string | null;
   is_active: boolean;
   show_room_schedule: boolean;
-  created_at: string;
-  updated_at: string;
 }
-
-const TV_DEVICE_PUBLIC_COLUMNS =
-  'id,name,label,location,is_active,show_room_schedule,created_at,updated_at';
 
 export interface CmsTvAnnouncement {
   id: string;
@@ -267,32 +261,24 @@ export async function fetchAllTvDisplayData(): Promise<TvDisplayData> {
  * Fetch all active TV devices from the database.
  */
 export async function fetchActiveDevices(): Promise<CmsTvDevice[]> {
-  if (!isCmsSupabaseConfigured) throw new Error('CMS Supabase is not configured.');
-  const { data, error } = await supabase
-    .from('cms_tv_devices')
-    .select(TV_DEVICE_PUBLIC_COLUMNS)
-    .eq('is_active', true)
-    .order('name', { ascending: true });
-  if (error) throw new Error(error.message || 'Failed to fetch active TV devices');
-  return (data as CmsTvDevice[]) || [];
+  if (!tvAppBaseUrl) throw new Error('TV app URL is not configured.');
+  const response = await fetch(new URL('/api/tv-display/devices', `${tvAppBaseUrl}/`));
+  const payload = await response.json();
+  if (!response.ok || !payload.success) throw new Error(payload.error || 'Failed to fetch active TV devices');
+  return payload.data as CmsTvDevice[];
 }
 
 /**
  * Fetch device settings for a specific TV target.
  */
 export async function fetchDeviceByName(name: string): Promise<CmsTvDevice | null> {
-  if (!isCmsSupabaseConfigured) throw new Error('CMS Supabase is not configured.');
-  const { data, error } = await supabase
-    .from('cms_tv_devices')
-    .select(TV_DEVICE_PUBLIC_COLUMNS)
-    .eq('name', name)
-    .single();
-
-  if (error) {
-    throw new Error(error.message || 'Failed to fetch TV device');
-  }
-
-  return (data as CmsTvDevice) || null;
+  if (!tvAppBaseUrl) throw new Error('TV app URL is not configured.');
+  const url = new URL('/api/tv-display/devices', `${tvAppBaseUrl}/`);
+  url.searchParams.set('target', name);
+  const response = await fetch(url);
+  const payload = await response.json();
+  if (!response.ok || !payload.success) throw new Error(payload.error || 'Failed to fetch TV device');
+  return (payload.data?.[0] as CmsTvDevice) || null;
 }
 
 // ── Routine Slot Types (from main Supabase database) ──

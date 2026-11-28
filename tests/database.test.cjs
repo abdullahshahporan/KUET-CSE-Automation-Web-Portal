@@ -95,5 +95,52 @@ test('database migrations enforce grants, row ownership, session revocation and 
     await db.query(`select record_teacher_attendance('${teacher}','${offering}','2026-09-07T03:00:00Z','DEMO','{"${a}":"ABSENT"}')`);
     assert.equal(Number((await db.query('select count(*) as n from class_sessions')).rows[0].n),before+1);
     assert.equal(Number((await db.query('select count(*) as n from notifications n where not exists(select 1 from notification_push_outbox o where o.notification_id=n.id)')).rows[0].n),0);
+    // Draft marks remain private until publication, and a rejected batch rolls back.
+    const validMarks = [{student_roll:'DEMO1',exam_type:'CT-1',marks:18,total_marks:20}];
+    await db.query('select save_exam_marks_batch($1::uuid,$2::jsonb)',[offering,JSON.stringify(validMarks)]);
+    await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${a}',false)`);
+    assert.equal((await db.query('select * from exam_marks')).rows.length,0);
+    await db.exec('reset role');
+    await assert.rejects(db.query('select save_exam_marks_batch($1::uuid,$2::jsonb)',[offering,JSON.stringify([
+      {student_roll:'DEMO1',exam_type:'CT-1',marks:19,total_marks:20},
+      {student_roll:'BAD',exam_type:'CT-2',marks:10,total_marks:20},
+    ])]),/not actively enrolled/);
+    assert.equal(Number((await db.query("select marks from exam_marks where student_roll='DEMO1'")).rows[0].marks),18);
+    await db.query('select publish_exam_marks($1::uuid)',[offering]);
+    await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${a}',false)`);
+    assert.equal((await db.query('select * from exam_marks')).rows.length,1);
+    await db.exec('reset role');
+    await db.query('select save_exam_marks_batch($1::uuid,$2::jsonb)',[offering,JSON.stringify(validMarks)]);
+    assert.equal((await db.query('select is_published from exam_marks')).rows[0].is_published,false);
+
+    // The event key is claimed atomically; repeated calls return the first row.
+    const notification = {type:'announcement',title:'Once',body:'Body',target_type:'USER',target_value:a,
+      created_by:null,created_by_role:'SYSTEM',metadata:{event_key:'fixture'},expires_at:null};
+    const first = (await db.query('select create_notification_once($1::jsonb,$2::text) as result',[
+      JSON.stringify(notification),'announcement:fixture'])).rows[0].result;
+    const second = (await db.query('select create_notification_once($1::jsonb,$2::text) as result',[
+      JSON.stringify(notification),'announcement:fixture'])).rows[0].result;
+    assert.equal(first.created,true);
+    assert.equal(second.created,false);
+    assert.equal(second.id,first.id);
+
+    // Solver persistence commits either the whole job and slots or nothing.
+    const jobInput = {session:'DEMO',year:1,term:1,section:'A',requested_by:teacher,solver_input:{},constraints:{}};
+    const slot = {activity_id:'fixture',course_offering_id:offering,course_id:course,teacher_user_id:teacher,
+      room_number:'DEMO',day_of_week:0,start_period:1,end_period:1,start_time:'08:00:00',end_time:'08:50:00',
+      year:1,term:1,section:'A',group_name:null,course_type:'Theory',is_lab:false,is_combined:false,
+      conflict_status:'valid',conflict_reasons:[]};
+    const payload = [{draft_name:'Draft',score:90,total_penalty:10,penalty_components:{},
+      hard_conflict_count:0,soft_warning_count:0,summary:{},slots:[slot]}];
+    const beforeJobs = Number((await db.query('select count(*) as n from routine_generation_jobs')).rows[0].n);
+    await assert.rejects(db.query('select persist_generated_routine($1::jsonb,$2::jsonb,$3::jsonb)',[
+      JSON.stringify(jobInput),JSON.stringify([{...payload[0],slots:[slot,{...slot,room_number:'MISSING'}]}]),'{}',
+    ]),/foreign key/);
+    assert.equal(Number((await db.query('select count(*) as n from routine_generation_jobs')).rows[0].n),beforeJobs);
+    const persisted = (await db.query('select persist_generated_routine($1::jsonb,$2::jsonb,$3::jsonb) as job',[
+      JSON.stringify(jobInput),JSON.stringify(payload),'{}',
+    ])).rows[0].job;
+    assert.equal(persisted.status,'completed');
+    assert.equal((await db.query('select count(*)::int as n from routine_draft_slots where activity_id=\'fixture\'')).rows[0].n,1);
   } finally { await db.close(); }
 });

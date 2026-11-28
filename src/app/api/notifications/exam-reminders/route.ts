@@ -9,6 +9,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { guardSupabase, internalError, unauthorized } from '@/lib/apiResponse';
 import { notifyExamReminder } from '@/lib/notifications';
 import { isSupabaseConfigured, supabase } from '@/lib/supabaseServer';
+import { addDaysToDateKey, getZonedDateKey } from '../../../../../shared/tv-display/domain';
 
 type ExamRow = {
   id: string;
@@ -32,22 +33,12 @@ function parseDhakaDateTime(dateStr: string, timeStr: string): Date {
   return new Date(`${dateStr}T${timeStr}+06:00`);
 }
 
-function dayToIso(date: Date): string {
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(date.getUTCDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
 function getTodayDhaka(): string {
-  const nowDhaka = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
-  return dayToIso(nowDhaka);
+  return getZonedDateKey(new Date(), 'Asia/Dhaka');
 }
 
 function getFutureDhaka(daysAhead: number): string {
-  const nowDhaka = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
-  nowDhaka.setDate(nowDhaka.getDate() + daysAhead);
-  return dayToIso(nowDhaka);
+  return addDaysToDateKey(getTodayDhaka(), daysAhead);
 }
 
 function isAuthorized(request: NextRequest): boolean {
@@ -122,7 +113,7 @@ async function runExamReminderSweep(request: NextRequest) {
 
       if (minutesRemaining <= 0 || minutesRemaining > maxLeadMinutes) continue;
 
-      await notifyExamReminder({
+      const result = await notifyExamReminder({
         examId: row.id,
         examName: row.name || null,
         examType: row.exam_type || null,
@@ -135,7 +126,7 @@ async function runExamReminderSweep(request: NextRequest) {
         section: offering?.section || null,
         minutesRemaining,
       });
-      reminded += 1;
+      if (result?.created) reminded += 1;
     }
 
     return NextResponse.json({

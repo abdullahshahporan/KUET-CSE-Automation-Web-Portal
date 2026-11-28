@@ -1,409 +1,141 @@
-"use client";
+'use client';
 
-import { BentoGrid, BentoStatCard } from '@/components/ui/MagicBento';
-import SpotlightCard from '@/components/ui/SpotlightCard';
-import { motion } from 'framer-motion';
-import { Award, Download, FileText, Search, TrendingUp, Users } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-// Dummy result data
-const dummyStudents = [
-  { id: 'S001', roll: '2107001', name: 'Asif Jawad', section: 'A', batch: '21' },
-  { id: 'S002', roll: '2107002', name: 'Abdullah Md. Shahporan', section: 'A', batch: '21' },
-  { id: 'S003', roll: '2107003', name: 'Mehedi Hasan', section: 'A', batch: '21' },
-  { id: 'S004', roll: '2107004', name: 'Rakib Hossain', section: 'A', batch: '21' },
-  { id: 'S005', roll: '2107005', name: 'Tanvir Ahmed', section: 'A', batch: '21' },
-  { id: 'S006', roll: '2107061', name: 'Nusrat Jahan', section: 'B', batch: '21' },
-  { id: 'S007', roll: '2107062', name: 'Farhan Islam', section: 'B', batch: '21' },
-  { id: 'S008', roll: '2107063', name: 'Sajid Rahman', section: 'B', batch: '21' },
-  { id: 'S009', roll: '2107064', name: 'Priya Das', section: 'B', batch: '21' },
-  { id: 'S010', roll: '2107065', name: 'Arif Mahmud', section: 'B', batch: '21' },
-];
+type Course = { code: string; title: string; course_type: string };
+type Offering = { id: string; term: string; session: string; section: string | null; courses: Course | Course[] | null };
+type RosterRow = { students: { roll_no: string; full_name: string; section: string | null } | { roll_no: string; full_name: string; section: string | null }[] | null };
+type Mark = { student_roll: string; exam_type: string; marks: number; total_marks: number; is_published: boolean; published_at: string | null };
+type Detail = { offering: Offering; roster: RosterRow[]; marks: Mark[] };
 
-const dummyCourses = [
-  { id: 'C001', code: 'CSE 3201', title: 'Computer Architecture', type: 'theory', credits: 3 },
-  { id: 'C002', code: 'CSE 3203', title: 'Database Systems', type: 'theory', credits: 3 },
-  { id: 'C003', code: 'CSE 3205', title: 'Operating Systems', type: 'theory', credits: 3 },
-  { id: 'C004', code: 'CSE 3207', title: 'Computer Networks', type: 'theory', credits: 3 },
-  { id: 'C005', code: 'CSE 3209', title: 'Software Engineering', type: 'theory', credits: 3 },
-];
+const COMPONENTS = ['CT-1', 'CT-2', 'CT-3', 'Spot Test', 'Assignment', 'Attendance', 'Lab Task', 'Lab Report', 'Quiz', 'Lab Test', 'Viva', 'Final'];
+const courseOf = (offering: Offering) => Array.isArray(offering.courses) ? offering.courses[0] : offering.courses;
+const studentOf = (row: RosterRow) => Array.isArray(row.students) ? row.students[0] : row.students;
 
-// Pre-populated dummy results
-const generateDummyResults = () => {
-  const results: Record<string, Record<string, ResultEntry>> = {};
-  
-  dummyStudents.forEach(student => {
-    results[student.id] = {};
-    dummyCourses.forEach(course => {
-      results[student.id][course.code] = {
-        studentId: student.id,
-        courseCode: course.code,
-        ct1: Math.floor(Math.random() * 8) + 12,
-        ct2: Math.floor(Math.random() * 8) + 12,
-        ct3: Math.floor(Math.random() * 8) + 12,
-        attendance: Math.floor(Math.random() * 4) + 6,
-        assignment: Math.floor(Math.random() * 2) + 3,
-      };
-    });
-  });
-  
-  return results;
-};
-
-interface ResultEntry {
-  studentId: string;
-  courseCode: string;
-  ct1: number;
-  ct2: number;
-  ct3: number;
-  attendance: number;
-  assignment: number;
+async function readApi<T>(response: Response): Promise<T> {
+  const payload = await response.json();
+  if (!response.ok || !payload.success) throw new Error(payload.error || `Request failed (${response.status})`);
+  return payload.data as T;
 }
 
-type ResultNumericField = 'ct1' | 'ct2' | 'ct3' | 'attendance' | 'assignment';
-
 export default function ResultPage() {
-  const [selectedCourse, setSelectedCourse] = useState<string>(dummyCourses[0].code);
-  const [selectedSection, setSelectedSection] = useState<string>('A');
-  const [viewMode, setViewMode] = useState<'input' | 'view'>('view');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [results, setResults] = useState<Record<string, Record<string, ResultEntry>>>(generateDummyResults);
+  const [offerings, setOfferings] = useState<Offering[]>([]);
+  const [offeringId, setOfferingId] = useState('');
+  const [detail, setDetail] = useState<Detail | null>(null);
+  const [component, setComponent] = useState('CT-1');
+  const [maximum, setMaximum] = useState(20);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const loadSequence = useRef(0);
 
-  const filteredStudents = useMemo(() => {
-    return dummyStudents.filter(s => {
-      const matchesSection = s.section === selectedSection;
-      const matchesSearch = searchTerm === '' || 
-        s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        s.roll.includes(searchTerm);
-      return matchesSection && matchesSearch;
-    });
-  }, [selectedSection, searchTerm]);
+  const loadOfferings = useCallback(async () => {
+    try {
+      const rows = await readApi<Offering[]>(await fetch('/api/results', { cache: 'no-store' }));
+      setOfferings(rows);
+      setOfferingId(current => current || rows[0]?.id || '');
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not load offerings'); }
+  }, []);
+  useEffect(() => { void loadOfferings(); }, [loadOfferings]);
 
-  const handleResultChange = (studentId: string, field: ResultNumericField, value: number) => {
-    setResults(prev => ({
-      ...prev,
-      [studentId]: {
-        ...prev[studentId],
-        [selectedCourse]: {
-          ...prev[studentId]?.[selectedCourse],
-          studentId,
-          courseCode: selectedCourse,
-          [field]: value,
-        },
-      },
+  const loadDetail = useCallback(async () => {
+    const sequence = ++loadSequence.current;
+    if (!offeringId) { setDetail(null); return; }
+    setDetail(null); setDraft({}); setLoading(true); setError(''); setMessage('');
+    try {
+      const data = await readApi<Detail>(await fetch(`/api/results?offering_id=${encodeURIComponent(offeringId)}`, { cache: 'no-store' }));
+      if (sequence === loadSequence.current) setDetail(data);
+    } catch (cause) {
+      if (sequence === loadSequence.current) { setDetail(null); setError(cause instanceof Error ? cause.message : 'Could not load results'); }
+    } finally { if (sequence === loadSequence.current) setLoading(false); }
+  }, [offeringId]);
+  useEffect(() => { void loadDetail(); }, [loadDetail]);
+
+  const roster = useMemo(() => (detail?.roster ?? []).map(studentOf).filter((row): row is NonNullable<typeof row> => !!row)
+    .sort((a, b) => a.roll_no.localeCompare(b.roll_no)), [detail]);
+  const stored = useMemo(() => (detail?.marks ?? []).filter(mark => mark.exam_type === component), [detail, component]);
+  const resetDraft = useCallback(() => {
+    setDraft(Object.fromEntries(stored.map(mark => [mark.student_roll, String(mark.marks)])));
+    if (stored[0]) setMaximum(Number(stored[0].total_marks));
+  }, [stored]);
+  useEffect(() => { resetDraft(); }, [resetDraft]);
+
+  const save = async () => {
+    if (!detail) return;
+    const records = roster.filter(student => draft[student.roll_no]?.trim()).map(student => ({
+      student_roll: student.roll_no, exam_type: component,
+      marks: Number(draft[student.roll_no]), total_marks: maximum,
     }));
+    if (!records.length || !Number.isFinite(maximum) || maximum <= 0 || maximum > 1000 ||
+        records.some(row => !Number.isFinite(row.marks) || row.marks < 0 || row.marks > maximum)) {
+      setError('Enter marks between zero and the component maximum for at least one student.'); return;
+    }
+    setSaving(true); setError(''); setMessage('');
+    try {
+      const result = await readApi<{saved: number}>(await fetch('/api/results', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ offering_id: offeringId, records }),
+      }));
+      await loadDetail();
+      setMessage(`${result.saved} draft marks saved. Publish the offering when ready for students.`);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Save failed'); }
+    finally { setSaving(false); }
   };
 
-  const getResultValue = (studentId: string, field: ResultNumericField): number => {
-    return results[studentId]?.[selectedCourse]?.[field] ?? 0;
+  const publish = async () => {
+    if (!detail?.marks.length || !window.confirm('Publish all saved marks for this offering to enrolled students?')) return;
+    setSaving(true); setError(''); setMessage('');
+    try {
+      const result = await readApi<{published: number; notificationWarning: boolean}>(await fetch('/api/results', {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ offering_id: offeringId }),
+      }));
+      await loadDetail();
+      setMessage(result.notificationWarning
+        ? 'Results published, but some notifications could not be queued.'
+        : result.published ? 'Results published.' : 'Results were already published.');
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Publish failed'); }
+    finally { setSaving(false); }
   };
 
-  const calculateTotal = useCallback((studentId: string): number => {
-    const r = results[studentId]?.[selectedCourse];
-    if (!r) return 0;
-    return (r.ct1 || 0) + (r.ct2 || 0) + (r.ct3 || 0) + (r.attendance || 0) + (r.assignment || 0);
-  }, [results, selectedCourse]);
-
-  const getGrade = (total: number): { grade: string; color: string } => {
-    if (total >= 70) return { grade: 'A+', color: '#d3d3d3' };
-    if (total >= 65) return { grade: 'A', color: '#22c55e' };
-    if (total >= 60) return { grade: 'A-', color: '#84cc16' };
-    if (total >= 55) return { grade: 'B+', color: '#eab308' };
-    if (total >= 50) return { grade: 'B', color: '#f97316' };
-    if (total >= 45) return { grade: 'B-', color: '#fb923c' };
-    if (total >= 40) return { grade: 'C', color: '#ef4444' };
-    return { grade: 'F', color: '#dc2626' };
+  const exportCsv = () => {
+    if (!detail) return;
+    const lines = ['Roll,Name,Component,Marks,Total Marks,Status', ...roster.map(student => {
+      const mark = stored.find(item => item.student_roll === student.roll_no);
+      const fields = [student.roll_no, student.full_name, component, mark?.marks ?? '', mark?.total_marks ?? '', mark?.is_published ? 'Published' : 'Draft'];
+      return fields.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',');
+    })];
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a'); anchor.href = url;
+    anchor.download = `${courseOf(detail.offering)?.code || 'results'}-${component}.csv`;
+    anchor.click(); URL.revokeObjectURL(url);
   };
 
-  const stats = useMemo(() => {
-    const totals = filteredStudents.map(s => calculateTotal(s.id));
-    const avg = totals.length > 0 ? totals.reduce((a, b) => a + b, 0) / totals.length : 0;
-    const highest = Math.max(...totals, 0);
-    const passed = totals.filter(t => t >= 40).length;
-    
-    return {
-      average: avg.toFixed(1),
-      highest,
-      passRate: totals.length > 0 ? ((passed / totals.length) * 100).toFixed(0) : '0',
-      totalStudents: filteredStudents.length,
-    };
-  }, [filteredStudents, calculateTotal]);
-
-  return (
-    <div className="space-y-6">
-      {/* Header */}
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col md:flex-row md:items-center justify-between gap-4"
-      >
-        <div>
-          <h1 className="text-2xl font-bold text-gray-700 dark:text-white">Result Management</h1>
-          <p className="text-gray-400 dark:text-[#b1a7a6] mt-1">Enter and manage student results</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="px-4 py-2 rounded-full bg-gray-50 dark:bg-[#161a1d] border border-gray-200 dark:border-[#3d4951] text-gray-700 dark:text-[#d3d3d3] hover:border-indigo-400 dark:hover:border-red-400/50 flex items-center gap-2 transition-colors"
-          >
-            <Download className="w-4 h-4" />
-            Export
-          </motion.button>
-          <div className="flex bg-gray-50 dark:bg-[#161a1d] border border-gray-200 dark:border-[#3d4951] rounded-full p-1">
-            <button
-              onClick={() => setViewMode('input')}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                viewMode === 'input' 
-                  ? 'bg-indigo-100 text-white shadow-lg shadow-[#D9A299]/25' 
-                  : 'text-gray-400 dark:text-[#b1a7a6] hover:text-gray-700 dark:hover:text-white'
-              }`}
-            >
-              Input Results
-            </button>
-            <button
-              onClick={() => setViewMode('view')}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                viewMode === 'view' 
-                  ? 'bg-indigo-100 text-white shadow-lg shadow-[#D9A299]/25' 
-                  : 'text-gray-400 dark:text-[#b1a7a6] hover:text-gray-700 dark:hover:text-white'
-              }`}
-            >
-              View Results
-            </button>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Stats Cards - Bento Grid */}
-      <BentoGrid cols={4} gap="md">
-        <BentoStatCard
-          icon={<Users className="w-5 h-5 text-red-600" />}
-          title="Total Students"
-          value={stats.totalStudents}
-          subtitle={`Section ${selectedSection}`}
-          spotlightColor="rgba(132, 0, 255, 0.15)"
-          delay={0}
-        />
-        <BentoStatCard
-          icon={<TrendingUp className="w-5 h-5 text-[#d3d3d3]" />}
-          title="Class Average"
-          value={stats.average}
-          subtitle="Out of 75"
-          trend={{ value: '5.2%', isPositive: true }}
-          spotlightColor="rgba(0, 229, 255, 0.15)"
-          delay={0.1}
-        />
-        <BentoStatCard
-          icon={<Award className="w-5 h-5 text-emerald-400" />}
-          title="Highest Score"
-          value={stats.highest}
-          subtitle="Top performer"
-          spotlightColor="rgba(16, 185, 129, 0.15)"
-          delay={0.2}
-        />
-        <BentoStatCard
-          icon={<FileText className="w-5 h-5 text-amber-400" />}
-          title="Pass Rate"
-          value={`${stats.passRate}%`}
-          subtitle="≥40 marks"
-          trend={{ value: '2.1%', isPositive: true }}
-          spotlightColor="rgba(245, 158, 11, 0.15)"
-          delay={0.3}
-        />
-      </BentoGrid>
-
-      {/* Filters */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="flex flex-col sm:flex-row gap-4"
-      >
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-[#b1a7a6]/70" />
-          <input
-            type="text"
-            placeholder="Search by name or roll..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-[#3d4951] rounded-lg bg-white dark:bg-[#161a1d] text-gray-700 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/40 focus:border-indigo-400 dark:focus:border-red-400 focus:outline-none focus:ring-1 focus:ring-indigo-300 dark:focus:ring-red-400"
-          />
-        </div>
-        <select
-          value={selectedCourse}
-          onChange={(e) => setSelectedCourse(e.target.value)}
-          className="px-4 py-2 border border-gray-200 dark:border-[#3d4951] rounded-lg bg-white dark:bg-[#161a1d] text-gray-700 dark:text-white focus:border-indigo-400 dark:focus:border-red-400 focus:outline-none"
-        >
-          {dummyCourses.map(course => (
-            <option key={course.id} value={course.code}>{course.code} - {course.title}</option>
-          ))}
-        </select>
-        <select
-          value={selectedSection}
-          onChange={(e) => setSelectedSection(e.target.value)}
-          className="px-4 py-2 border border-gray-200 dark:border-[#3d4951] rounded-lg bg-white dark:bg-[#161a1d] text-gray-700 dark:text-white focus:border-indigo-400 dark:focus:border-red-400 focus:outline-none"
-        >
-          <option value="A">Section A</option>
-          <option value="B">Section B</option>
-        </select>
-      </motion.div>
-
-      {/* Results Table */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-      >
-        <SpotlightCard spotlightColor="rgba(217, 162, 153, 0.2)">
-          <div className="p-4 border-b border-gray-200 dark:border-[#3d4951] flex items-center justify-between">
-            <div>
-              <h3 className="font-semibold text-gray-700 dark:text-white">
-                {dummyCourses.find(c => c.code === selectedCourse)?.title}
-              </h3>
-              <p className="text-sm text-gray-400 dark:text-[#b1a7a6]">{selectedCourse} - Section {selectedSection}</p>
-            </div>
-            <span className="text-xs text-gray-400 dark:text-[#b1a7a6]/70 px-3 py-1 rounded-full bg-gray-50 dark:bg-[#0b090a] border border-gray-200 dark:border-[#3d4951]">
-              {filteredStudents.length} students
-            </span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 dark:bg-[#0b090a]/50 border-b border-gray-200 dark:border-[#3d4951]">
-                <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">Roll</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">Name</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">CT-1 (20)</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">CT-2 (20)</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">CT-3 (20)</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">Attend. (10)</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">Assign. (5)</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">Total</th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-[#b1a7a6] uppercase">Grade</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#DCC5B2]/50 dark:divide-[#3d4951]/50">
-                {filteredStudents.map((student, index) => {
-                  const total = calculateTotal(student.id);
-                  const { grade, color } = getGrade(total);
-                  
-                  return (
-                    <motion.tr 
-                      key={student.id} 
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.3 + index * 0.03 }}
-                      className="hover:bg-gray-50 dark:hover:bg-red-600/5 transition-colors"
-                    >
-                      <td className="px-4 py-3 font-medium text-gray-700 dark:text-white">{student.roll}</td>
-                      <td className="px-4 py-3 text-gray-400 dark:text-[#d3d3d3]">{student.name}</td>
-                      <td className="px-4 py-3 text-center">
-                        {viewMode === 'input' ? (
-                          <input
-                            type="number"
-                            min="0"
-                            max="20"
-                            value={getResultValue(student.id, 'ct1') || ''}
-                            onChange={(e) => handleResultChange(student.id, 'ct1', parseFloat(e.target.value) || 0)}
-                            className="w-16 px-2 py-1 text-center border border-gray-200 dark:border-[#3d4951] rounded bg-white dark:bg-[#0b090a] text-gray-700 dark:text-white focus:border-indigo-400 dark:focus:border-red-400 focus:outline-none"
-                          />
-                        ) : (
-                          <span className="text-gray-700 dark:text-[#f5f3f4]">{getResultValue(student.id, 'ct1')}</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 text-center">
-                        {viewMode === 'input' ? (
-                          <input
-                            type="number"
-                            min="0"
-                            max="20"
-                            value={getResultValue(student.id, 'ct2') || ''}
-                            onChange={(e) => handleResultChange(student.id, 'ct2', parseFloat(e.target.value) || 0)}
-                            className="w-16 px-2 py-1 text-center border border-gray-200 dark:border-[#3d4951] rounded bg-white dark:bg-[#0b090a] text-gray-700 dark:text-white focus:border-indigo-400 dark:focus:border-red-400 focus:outline-none"
-                          />
-                        ) : (
-                          <span className="text-gray-700 dark:text-[#f5f3f4]">{getResultValue(student.id, 'ct2')}</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 text-center">
-                        {viewMode === 'input' ? (
-                          <input
-                            type="number"
-                            min="0"
-                            max="20"
-                            value={getResultValue(student.id, 'ct3') || ''}
-                            onChange={(e) => handleResultChange(student.id, 'ct3', parseFloat(e.target.value) || 0)}
-                            className="w-16 px-2 py-1 text-center border border-gray-200 dark:border-[#3d4951] rounded bg-white dark:bg-[#0b090a] text-gray-700 dark:text-white focus:border-indigo-400 dark:focus:border-red-400 focus:outline-none"
-                          />
-                        ) : (
-                          <span className="text-gray-700 dark:text-[#f5f3f4]">{getResultValue(student.id, 'ct3')}</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 text-center">
-                        {viewMode === 'input' ? (
-                          <input
-                            type="number"
-                            min="0"
-                            max="10"
-                            value={getResultValue(student.id, 'attendance') || ''}
-                            onChange={(e) => handleResultChange(student.id, 'attendance', parseFloat(e.target.value) || 0)}
-                            className="w-16 px-2 py-1 text-center border border-gray-200 dark:border-[#3d4951] rounded bg-white dark:bg-[#0b090a] text-gray-700 dark:text-white focus:border-indigo-400 dark:focus:border-red-400 focus:outline-none"
-                          />
-                        ) : (
-                          <span className="text-gray-700 dark:text-[#f5f3f4]">{getResultValue(student.id, 'attendance')}</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 text-center">
-                        {viewMode === 'input' ? (
-                          <input
-                            type="number"
-                            min="0"
-                            max="5"
-                            value={getResultValue(student.id, 'assignment') || ''}
-                            onChange={(e) => handleResultChange(student.id, 'assignment', parseFloat(e.target.value) || 0)}
-                            className="w-16 px-2 py-1 text-center border border-gray-200 dark:border-[#3d4951] rounded bg-white dark:bg-[#0b090a] text-gray-700 dark:text-white focus:border-indigo-400 dark:focus:border-red-400 focus:outline-none"
-                          />
-                        ) : (
-                          <span className="text-gray-700 dark:text-[#f5f3f4]">{getResultValue(student.id, 'assignment')}</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 text-center font-bold" style={{ color }}>
-                        {total}
-                      </td>
-                      <td className="px-4 py-3 text-center">
-                        <span 
-                          className="px-2.5 py-1 rounded-full text-xs font-bold"
-                          style={{ backgroundColor: `${color}20`, color }}
-                        >
-                          {grade}
-                        </span>
-                      </td>
-                    </motion.tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          {viewMode === 'input' && (
-            <div className="p-4 border-t border-gray-200 dark:border-[#3d4951] flex justify-end gap-3">
-              <motion.button 
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="px-5 py-2.5 rounded-full border border-gray-200 dark:border-[#3d4951] text-gray-700 dark:text-[#d3d3d3] hover:bg-gray-50 dark:hover:bg-[#0b090a] transition-colors"
-              >
-                Reset
-              </motion.button>
-              <motion.button 
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="px-6 py-2.5 bg-gradient-to-r from-[#D9A299] to-[#DCC5B2] text-white rounded-full hover:shadow-lg hover:shadow-[#D9A299]/25 transition-all"
-              >
-                Save Results
-              </motion.button>
-            </div>
-          )}
-        </SpotlightCard>
-      </motion.div>
+  const selectedOffering = offerings.find(row => row.id === offeringId);
+  const status = detail?.marks.some(mark => !mark.is_published) ? 'Draft changes pending' : detail?.marks.length ? 'Published' : 'No marks yet';
+  return <div className="space-y-5 text-gray-900 dark:text-white">
+    <div><h1 className="text-2xl font-bold">Result Management</h1><p className="text-sm text-gray-500">Enter draft marks for enrolled students, then publish them.</p></div>
+    {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-red-700">{error}</p>}
+    {message && <p role="status" className="rounded-lg bg-green-50 p-3 text-green-700">{message}</p>}
+    <div className="flex flex-wrap gap-3 items-end">
+      <label className="text-sm">Offering<select className="block mt-1 rounded border p-2 text-gray-900" value={offeringId} onChange={event => setOfferingId(event.target.value)} disabled={saving}>
+        {offerings.map(row => <option key={row.id} value={row.id}>{courseOf(row)?.code} — {courseOf(row)?.title} · {row.session} · {row.term} {row.section || ''}</option>)}
+      </select></label>
+      <label className="text-sm">Component<select className="block mt-1 rounded border p-2 text-gray-900" value={component} onChange={event => setComponent(event.target.value)} disabled={saving}>
+        {[...new Set([...COMPONENTS, ...(detail?.marks ?? []).map(mark => mark.exam_type)])].map(name => <option key={name}>{name}</option>)}
+      </select></label>
+      <label className="text-sm">Maximum<input className="block mt-1 w-24 rounded border p-2 text-gray-900" type="number" min="1" max="1000" value={maximum} onChange={event => setMaximum(Number(event.target.value))}/></label>
+      <span className="text-sm font-medium">{status}</span>
     </div>
-  );
+    {!selectedOffering && !error && <p>No active offerings available.</p>}
+    {loading ? <p>Loading results…</p> : detail && <>
+      <div className="overflow-x-auto rounded-lg border dark:border-gray-700"><table className="w-full text-sm"><thead className="bg-gray-100 dark:bg-gray-800"><tr><th className="p-3 text-left">Roll</th><th className="p-3 text-left">Student</th><th className="p-3 text-left">Section</th><th className="p-3 text-left">Marks / {maximum}</th><th className="p-3 text-left">Stored status</th></tr></thead>
+        <tbody>{roster.map(student => { const mark = stored.find(row => row.student_roll === student.roll_no); return <tr key={student.roll_no} className="border-t dark:border-gray-700"><td className="p-3">{student.roll_no}</td><td className="p-3">{student.full_name}</td><td className="p-3">{student.section || '—'}</td><td className="p-3"><input aria-label={`${student.roll_no} marks`} className="w-24 rounded border p-2 text-gray-900" type="number" min="0" max={maximum} step="any" value={draft[student.roll_no] ?? ''} onChange={event => setDraft(previous => ({ ...previous, [student.roll_no]: event.target.value }))}/></td><td className="p-3">{mark ? mark.is_published ? 'Published' : 'Draft' : '—'}</td></tr>; })}</tbody>
+      </table></div>
+      <div className="flex flex-wrap gap-3"><button className="rounded border px-4 py-2" onClick={resetDraft} disabled={saving}>Reset edits</button><button className="rounded border px-4 py-2" onClick={exportCsv}>Export CSV</button><button className="rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-50" onClick={save} disabled={saving || !roster.length}>Save draft</button><button className="rounded bg-green-700 px-4 py-2 text-white disabled:opacity-50" onClick={publish} disabled={saving || !detail.marks.length}>Publish results</button></div>
+    </>}
+  </div>;
 }

@@ -13,6 +13,7 @@ export function adminRouteAllowed(path: string, method: string, menus: string[])
     'optional-course-assignments': ['optional-courses'], 'term-upgrades': ['term-upgrade'],
     'cr-room-requests': ['schedule'], schedule: ['schedule'], 'cms-data': ['website-cms'],
     'tv-display': ['tv-display'],
+    results: ['result'], 'contact-messages': ['website-cms'],
   };
   return (routeMenus[resource] ?? []).some(menu => menus.includes(menu));
 }
