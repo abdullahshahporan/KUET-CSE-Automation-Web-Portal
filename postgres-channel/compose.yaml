@@ -1,0 +1,82 @@
+name: deptflow-postgres
+
+x-portal-build: &portal-build
+  context: ..
+  dockerfile: postgres-channel/Dockerfile.portal
+  args:
+    NEXT_PUBLIC_SUPABASE_URL: ${PORTAL_URL:?Run node generate.mjs first}
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: ${ANON_KEY:?Run node generate.mjs first}
+    NEXT_PUBLIC_APP_URL: ${PORTAL_URL:?Run node generate.mjs first}
+
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_DB: deptflow
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run node generate.mjs first}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./private/bootstrap.sql:/docker-entrypoint-initdb.d/00-bootstrap.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d deptflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  postgrest:
+    image: postgrest/postgrest:v16.6
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${AUTHENTICATOR_PASSWORD:?Run node generate.mjs first}@db:5432/deptflow
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET:?Run node generate.mjs first}
+      PGRST_DB_MAX_ROWS: "1000"
+      PGRST_SERVER_PORT: "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  migrate:
+    image: deptflow-postgres-portal:local
+    build: *portal-build
+    command: ["node", "postgres-channel/migrate.mjs"]
+    environment:
+      PGHOST: db
+      PGDATABASE: deptflow
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Run node generate.mjs first}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  portal:
+    image: deptflow-postgres-portal:local
+    build: *portal-build
+    environment:
+      NEXT_PUBLIC_SUPABASE_URL: ${PORTAL_URL:?Run node generate.mjs first}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${ANON_KEY:?Run node generate.mjs first}
+      NEXT_PUBLIC_APP_URL: ${PORTAL_URL:?Run node generate.mjs first}
+      SUPABASE_SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY:?Run node generate.mjs first}
+      SUPABASE_JWT_SECRET: ${JWT_SECRET:?Run node generate.mjs first}
+      AUTH_SESSION_SECRET: ${AUTH_SESSION_SECRET:?Run node generate.mjs first}
+      NOTIFICATION_DISPATCH_KEY: ${NOTIFICATION_DISPATCH_KEY:?Run node generate.mjs first}
+      CRON_SECRET: ${CRON_SECRET:?Run node generate.mjs first}
+      POSTGREST_INTERNAL_URL: http://postgrest:3000
+      LOCAL_MEDIA_DIR: /app/media
+    volumes:
+      - cms_media:/app/media
+    ports:
+      - "${BIND_IP:-127.0.0.1}:3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgrest:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  cms_media:

@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+**/node_modules
+.env
+.env.*
+**/dist
+**/build
+**/.env
+**/.env.*
+postgres-channel/private
+tv-player-app/release
+output
+tmp
