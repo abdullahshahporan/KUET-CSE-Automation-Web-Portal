@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import {
   supabase,
+  hasRealtime,
   fetchTvDisplayDataForTarget,
   fetchDeviceByName,
   fetchTodayRoutineSlots,
@@ -326,7 +327,7 @@ export default function PlayerPage() {
     const pollInterval = setInterval(() => void fetchData(), 60_000 + Math.round(Math.random() * 5_000));
 
     // Subscribe to realtime changes on all content tables + device settings
-    const channel = supabase
+    const channel = hasRealtime ? supabase
       .channel(`tv-display-${target}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cms_tv_announcements' }, () => scheduleSectionRefresh('announcements'))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cms_tv_ticker' }, () => scheduleSectionRefresh('ticker'))
@@ -335,7 +336,7 @@ export default function PlayerPage() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cms_tv_devices' }, () => scheduleSectionRefresh('device'))
       .subscribe((status) => {
         console.log(`[${target}] Realtime subscription:`, status);
-      });
+      }) : null;
 
     return () => {
       disposed = true;
@@ -343,7 +344,7 @@ export default function PlayerPage() {
       requestAbort.current?.abort();
       if (realtimeTimer.current) clearTimeout(realtimeTimer.current);
       pendingRealtimeSections.current.clear();
-      supabase.removeChannel(channel);
+      if (channel) supabase.removeChannel(channel);
     };
   }, [applySnapshot, target, fetchData, scheduleSectionRefresh]);
 

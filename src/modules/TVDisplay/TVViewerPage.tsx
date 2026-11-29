@@ -7,6 +7,7 @@
 // ==========================================
 
 import { cmsSupabase } from '@/services/cmsService';
+import { isPostgresBackend } from '@/lib/backendMode';
 import {
   fetchActiveDevices,
   fetchTvSnapshotForTarget,
@@ -549,6 +550,7 @@ function TVPreview({ target, showRoomSchedule }: { target: string; showRoomSched
 
   // Realtime subscription for content tables
   useEffect(() => {
+    if (isPostgresBackend) return;
     const channel = cmsSupabase
       .channel(`tv-viewer-${target}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cms_tv_announcements' }, () => fetchData())

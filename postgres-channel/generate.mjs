@@ -7,7 +7,7 @@ const directory = dirname(fileURLToPath(import.meta.url));
 const envPath = join(directory, '.env');
 const privateDirectory = join(directory, 'private');
 const bootstrapPath = join(privateDirectory, 'bootstrap.sql');
-const mobileConfigPath = join(privateDirectory, 'mobile-supabase-config.dart');
+const mobileConfigPath = join(privateDirectory, 'mobile-backend.json');
 const tvEnvPath = join(privateDirectory, 'tv.env');
 
 if ([envPath, bootstrapPath, mobileConfigPath, tvEnvPath].some(existsSync)) {
@@ -66,14 +66,13 @@ grant execute on function auth.uid() to anon, authenticated, service_role;
 mkdirSync(privateDirectory, { recursive: true, mode: 0o700 });
 writeFileSync(envPath, Object.entries(values).map(([key, value]) => `${key}=${value}`).join('\n') + '\n', { mode: 0o600, flag: 'wx' });
 writeFileSync(bootstrapPath, bootstrap, { mode: 0o600, flag: 'wx' });
-writeFileSync(mobileConfigPath, `// Copy only into a separate PostgreSQL-channel mobile checkout.
-class SupabaseConfig {
-  static const String supabaseUrl = String.fromEnvironment('POSTGRES_CHANNEL_URL', defaultValue: '${portalUrl.origin}');
-  static const String supabaseAnonKey = '${values.ANON_KEY}';
-  static const String backendUrl = String.fromEnvironment('BACKEND_URL', defaultValue: '${portalUrl.origin}');
-}
-`, { mode: 0o600, flag: 'wx' });
+writeFileSync(mobileConfigPath, JSON.stringify({
+  DATA_BACKEND: 'postgres',
+  POSTGRES_BACKEND_URL: portalUrl.origin,
+  POSTGRES_ANON_KEY: values.ANON_KEY,
+}, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
 writeFileSync(tvEnvPath, `VITE_TV_APP_URL=${portalUrl.origin}
+VITE_DATA_BACKEND=postgres
 NEXT_PUBLIC_SUPABASE_URL=${portalUrl.origin}
 NEXT_PUBLIC_SUPABASE_ANON_KEY=${values.ANON_KEY}
 NEXT_PUBLIC_CMS_SUPABASE_URL=${portalUrl.origin}

@@ -4,11 +4,35 @@ const http = require('node:http');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 const { NextRequest } = require('next/server');
 process.env.AUTH_SESSION_SECRET = 'postgres-channel-test-only-secret';
 
 const rest = require('../src/app/rest/v1/[...path]/route.ts');
 const storage = require('../src/app/storage/v1/object/[...segments]/route.ts');
+
+test('generator gives the mobile build a PostgreSQL backend selection', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'deptflow-channel-'));
+  const safeRoot = path.resolve(os.tmpdir()) + path.sep;
+  assert.ok(path.resolve(root).startsWith(safeRoot));
+  try {
+    fs.copyFileSync(path.join(__dirname, '../postgres-channel/generate.mjs'), path.join(root, 'generate.mjs'));
+    const result = spawnSync(process.execPath, ['generate.mjs', 'https://owner.example.org'], {
+      cwd: root, encoding: 'utf8', timeout: 10000,
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const mobile = JSON.parse(fs.readFileSync(path.join(root, 'private/mobile-backend.json'), 'utf8'));
+    assert.equal(mobile.DATA_BACKEND, 'postgres');
+    assert.equal(mobile.POSTGRES_BACKEND_URL, 'https://owner.example.org');
+    assert.equal(mobile.POSTGRES_ANON_KEY, Object.fromEntries(
+      fs.readFileSync(path.join(root, '.env'), 'utf8').trim().split('\n').map(line => line.split(/=(.*)/s).slice(0, 2))
+    ).ANON_KEY);
+    assert.equal(mobile.SERVICE_ROLE_KEY, undefined);
+    assert.match(fs.readFileSync(path.join(root, 'private/tv.env'), 'utf8'), /^VITE_DATA_BACKEND=postgres$/m);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test('PostgREST proxy is inert without the separate channel', async () => {
   delete process.env.POSTGREST_INTERNAL_URL;

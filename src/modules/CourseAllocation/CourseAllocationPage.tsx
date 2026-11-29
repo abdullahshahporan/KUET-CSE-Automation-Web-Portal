@@ -2,6 +2,7 @@
 
 import SpotlightCard from '@/components/ui/SpotlightCard';
 import { DBCourse, isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { isPostgresBackend } from '@/lib/backendMode';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 import { Check, Search, UserPlus, Upload } from 'lucide-react';
@@ -382,6 +383,11 @@ export default function CourseAllocationPage() {
   // Supabase Real-Time Subscription
   // ==========================================
   useEffect(() => {
+    if (isPostgresBackend) {
+      setRealtimeStatus('polling');
+      const timer = setInterval(() => void fetchData(), 20_000);
+      return () => clearInterval(timer);
+    }
     if (!isSupabaseConfigured()) return;
 
     const channel = supabase
@@ -526,16 +532,19 @@ export default function CourseAllocationPage() {
       {/* Real-time Connection Indicator */}
       <div className="flex items-center gap-2 text-xs">
         <span className={`inline-block w-2 h-2 rounded-full ${
+          realtimeStatus === 'polling' ? 'bg-blue-400' :
           realtimeStatus === 'connected' ? 'bg-green-400 animate-pulse' :
           realtimeStatus === 'connecting' ? 'bg-yellow-400 animate-pulse' :
           'bg-red-400'
         }`} />
         <span className={`${
+          realtimeStatus === 'polling' ? 'text-blue-500 dark:text-blue-400' :
           realtimeStatus === 'connected' ? 'text-green-500 dark:text-green-400' :
           realtimeStatus === 'connecting' ? 'text-yellow-500 dark:text-yellow-400' :
           'text-red-500 dark:text-red-400'
         }`}>
-          {realtimeStatus === 'connected' ? 'Live — Real-time sync active' :
+          {realtimeStatus === 'polling' ? 'Syncing every 20 seconds' :
+           realtimeStatus === 'connected' ? 'Live — Real-time sync active' :
            realtimeStatus === 'connecting' ? 'Connecting to real-time...' :
            'Disconnected — changes may not sync automatically'}
         </span>

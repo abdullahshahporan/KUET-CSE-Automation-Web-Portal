@@ -8,6 +8,8 @@ import {
   type TvSnapshotV2,
 } from '../../../shared/tv-display/domain';
 
+export const hasRealtime = import.meta.env.VITE_DATA_BACKEND !== 'postgres';
+
 // CMS Supabase — TV content, announcements, events, devices
 const supabaseUrl =
   import.meta.env.NEXT_PUBLIC_CMS_SUPABASE_URL ||

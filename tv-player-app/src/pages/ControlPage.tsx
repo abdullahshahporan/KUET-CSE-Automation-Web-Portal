@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import {
   supabase,
+  hasRealtime,
   fetchAllTvDisplayData,
   fetchActiveDevices,
   type CmsTvAnnouncement,
@@ -87,13 +88,18 @@ export default function ControlPage() {
     refreshDisplays();
     fetchTvContent();
 
-    const channel = supabase
+    const channel = hasRealtime ? supabase
       .channel('tv-content-control')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cms_tv_announcements' }, () => fetchTvContent())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cms_tv_ticker' }, () => fetchTvContent())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cms_tv_events' }, () => fetchTvContent())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'cms_tv_devices' }, () => refreshDevices())
-      .subscribe();
+      .subscribe() : null;
+
+    const contentPoll = !hasRealtime ? setInterval(() => {
+      void fetchTvContent();
+      void refreshDevices();
+    }, 60_000) : null;
 
     if (window.electronAPI) {
       window.electronAPI.onDisplaysChanged(refreshDisplays);
@@ -107,7 +113,8 @@ export default function ControlPage() {
     }, 5000);
 
     return () => {
-      supabase.removeChannel(channel);
+      if (channel) supabase.removeChannel(channel);
+      if (contentPoll) clearInterval(contentPoll);
       clearInterval(interval);
       window.electronAPI?.removeDisplaysChanged(refreshDisplays);
       if (messageTimer.current) clearTimeout(messageTimer.current);

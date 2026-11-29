@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
+  readonly VITE_DATA_BACKEND?: 'supabase' | 'postgres';
   readonly NEXT_PUBLIC_CMS_SUPABASE_URL?: string;
   readonly NEXT_PUBLIC_CMS_SUPABASE_ANON_KEY?: string;
   readonly NEXT_PUBLIC_SUPABASE_URL?: string;
