@@ -22,6 +22,14 @@ For a single-machine development run, omit the URL argument to use `http://local
 
 `generate.mjs` creates `postgres-channel/.env` and `private/` with random database, JWT, and session secrets. It refuses to overwrite existing credentials. Back up these files privately with the database and media volumes. Never commit or send `SERVICE_ROLE_KEY`, `POSTGRES_PASSWORD`, `AUTHENTICATOR_PASSWORD`, `JWT_SECRET`, or `AUTH_SESSION_SECRET` to a client.
 
+Create the first administrator in an interactive terminal after the migration has completed:
+
+```sh
+docker compose --env-file .env run --rm -it migrate node postgres-channel/create-admin.mjs admin@example.org "Full Name"
+```
+
+The command prompts for a password without echoing it and refuses to run after an administrator already exists. Use a real private email address and a password of at least 12 characters.
+
 On first startup, PostgreSQL creates the compatibility roles. `migrate.mjs` checks the existing migration manifest, applies all 13 academic migrations and both CMS SQL files to the same new database, records each checksum, and refuses to replay an already-applied file whose bytes changed. The portal starts after migration succeeds. The CMS device table remains private. This path is for a **fresh** database; it refuses to start migrations over an untracked existing public schema.
 
 ## Connect the companion clients
@@ -46,7 +54,7 @@ node postgres-channel/check-schema.mjs
 npm run verify
 ```
 
-After startup, open the configured portal URL and check `docker compose --env-file .env logs migrate portal postgrest`. A public CMS read at `/rest/v1/cms_hero_slides?select=id` should return JSON; `/rest/v1/cms_tv_devices?select=id` must deny an anonymous request. Sign in with an administrator account provisioned through a trusted database session, then test an academic data read and an image upload. No default administrator password is generated.
+After startup, open the configured portal URL and check `docker compose --env-file .env logs migrate portal postgrest`. A public CMS read at `/rest/v1/cms_hero_slides?select=id` should return JSON; `/rest/v1/cms_tv_devices?select=id` must deny an anonymous request. Sign in with the administrator created above, then test an academic data read and an image upload. No default administrator password is generated.
 
 ## Current limits
 
